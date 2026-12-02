@@ -3,154 +3,230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sarpras — Sistem Bukti Sarana Prasarana Sekolah (Demo)</title>
-<meta name="description" content="Halaman demo publik Sarpras: aplikasi web yang membuat sekolah selalu siap diperiksa. Data aset satu tempat, dokumen pemeriksaan siap tanda tangan dalam 15 menit.">
+<title>Sarpras — Versi Dummy (Tanpa Login)</title>
+<meta name="description" content="Versi dummy interaktif Sarpras: coba fitur sistem bukti sarana prasarana sekolah langsung di browser, tanpa login, dengan data contoh.">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c2430; background: #f6f7f9; line-height: 1.55; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-  header { background: #14335c; color: #fff; padding: 48px 0 40px; }
-  header h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 10px; }
-  header p.lead { font-size: 1.08rem; color: #cdd9ea; max-width: 640px; }
-  .badges { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .badge { background: #1e4a82; color: #eaf1fa; border: 1px solid #35619c; padding: 4px 12px; border-radius: 999px; font-size: .85rem; }
-  section { padding: 36px 0 8px; }
-  h2 { font-size: 1.35rem; margin-bottom: 14px; }
-  h3 { font-size: 1.05rem; margin-bottom: 6px; }
-  p.note { color: #5a6a7f; font-size: .92rem; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
-  .card { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 16px; }
-  .card .num { font-size: 1.7rem; font-weight: 700; }
-  .card .lbl { color: #5a6a7f; font-size: .9rem; }
-  .score { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 20px; display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
-  .score .big { font-size: 3rem; font-weight: 800; line-height: 1; }
-  .bar { background: #e8edf3; border-radius: 6px; height: 10px; width: 220px; max-width: 100%; margin: 4px 0 10px; }
-  .bar > div { background: #2e7d46; height: 10px; border-radius: 6px; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde3ea; border-radius: 10px; overflow: hidden; font-size: .93rem; }
-  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #edf0f4; }
-  th { background: #eef2f7; }
-  .kondisi-baik { color: #2e7d46; font-weight: 600; }
-  .kondisi-rusak { color: #b3541e; font-weight: 600; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-  .feat { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 16px; }
-  .feat p { color: #44536a; font-size: .94rem; }
-  .status { font-size: .8rem; font-weight: 700; }
-  .ok { color: #2e7d46; } .sebagian { color: #b3541e; }
-  ol.flow { margin-left: 20px; } ol.flow li { margin-bottom: 6px; }
-  .cta { background: #14335c; color: #fff; border-radius: 12px; padding: 24px; margin: 24px 0 40px; }
-  .cta a { color: #ffd97a; font-weight: 700; }
-  .btn { display: inline-block; background: #ffd97a; color: #14335c !important; padding: 10px 18px; border-radius: 8px; text-decoration: none; margin-top: 10px; }
-  footer { color: #5a6a7f; font-size: .88rem; padding: 24px 0 40px; border-top: 1px solid #dde3ea; margin-top: 32px; }
-  .tablewrap { overflow-x: auto; border-radius: 10px; }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--biru:#14335c;--biru2:#1e4a82;--garis:#dde3ea;--teks:#1c2430;--redup:#5a6a7f;--hijau:#2e7d46;--kuning:#b3541e;--merah:#b02a2a}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:#f6f7f9;line-height:1.5}
+.banner{background:#8a6d1a;color:#fff;padding:10px 16px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.banner b{letter-spacing:.02em}
+.banner button{background:#fff;color:#8a6d1a;border:0;border-radius:6px;padding:6px 12px;font-weight:700;cursor:pointer}
+.layout{display:flex;min-height:100vh}
+aside{width:220px;background:var(--biru);color:#fff;flex-shrink:0;padding:20px 0}
+aside .logo{padding:0 20px 16px;border-bottom:1px solid #2a4f7e;margin-bottom:12px}
+aside .logo h1{font-size:1.3rem}
+aside .logo p{color:#b9cbe2;font-size:.82rem}
+aside a{display:block;color:#dbe6f4;text-decoration:none;padding:10px 20px;font-size:.97rem}
+aside a:hover{background:var(--biru2)}
+aside a.aktif{background:var(--biru2);color:#fff;font-weight:700;border-left:4px solid #ffd97a;padding-left:16px}
+main{flex:1;padding:24px;min-width:0}
+h2{font-size:1.4rem;margin-bottom:6px}
+h3{font-size:1.05rem;margin-bottom:8px}
+.sub{color:var(--redup);margin-bottom:16px;font-size:.94rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.card{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:16px}
+.card .num{font-size:1.6rem;font-weight:800}
+.card .lbl{color:var(--redup);font-size:.88rem}
+.panel{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:20px;margin-bottom:16px}
+.score{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.score .big{font-size:3.2rem;font-weight:800;line-height:1}
+.bar{background:#e8edf3;border-radius:6px;height:10px;width:230px;max-width:100%;margin:3px 0 9px}
+.bar>div{background:var(--hijau);height:10px;border-radius:6px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.92rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #edf0f4;vertical-align:top}
+th{background:#eef2f7}
+.tablewrap{overflow-x:auto;border:1px solid var(--garis);border-radius:10px;background:#fff}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.b-baik{background:#e3f2e7;color:var(--hijau)} .b-ringan{background:#fdeedd;color:var(--kuning)} .b-berat{background:#fbe3e3;color:var(--merah)} .b-hilang{background:#e4e4e4;color:#444}
+.b-status{background:#e8eefb;color:var(--biru)}
+button,.btn{background:var(--biru);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:.94rem;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--biru2)}
+button.kecil{padding:5px 10px;font-size:.85rem}
+button.bahaya{background:var(--merah)} button.hijau{background:var(--hijau)} button.abu{background:#64748b}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #c4cedb;border-radius:8px;font-size:.95rem;font-family:inherit;background:#fff}
+label{font-size:.88rem;font-weight:600;display:block;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.field{margin-bottom:12px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.pesan{border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.94rem}
+.pesan.ok{background:#e3f2e7;color:#1d5c33}.pesan.err{background:#fbe3e3;color:#7c1d1d}.pesan.info{background:#e8eefb;color:var(--biru)}
+.cekfoto{height:170px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:800;text-align:center;padding:12px;margin-bottom:16px}
+.tombol3{display:grid;gap:12px}
+.tombol3 button{min-height:80px;font-size:1.3rem;font-weight:800;border-radius:12px}
+.doc{background:#fff;border:1px solid #bbb;padding:28px;max-width:820px;margin:0 auto 20px;color:#000;font-family:"Times New Roman",serif}
+.doc h3,.doc h4{text-align:center;font-family:"Times New Roman",serif}
+.doc table{font-size:.88rem}.doc table th{background:#fff}
+.doc .ttd{display:flex;justify-content:space-between;margin-top:36px;text-align:center}
+.doc .ttd div{width:45%}
+.kop{text-align:center;border-bottom:3px double #000;padding-bottom:10px;margin-bottom:14px}
+.progress{background:#e8edf3;border-radius:6px;height:14px;margin:10px 0}
+.progress>div{background:var(--biru2);height:14px;border-radius:6px}
+.tugas li{margin-left:18px;margin-bottom:5px}
+footer{color:var(--redup);font-size:.85rem;padding:18px 24px;border-top:1px solid var(--garis)}
+@media(max-width:760px){.layout{flex-direction:column}aside{width:100%;padding:10px 0}aside nav{display:flex;overflow-x:auto}aside a{white-space:nowrap;padding:8px 12px}aside a.aktif{border-left:0;border-bottom:3px solid #ffd97a}main{padding:16px}}
+@media print{aside,.banner,footer,.no-print{display:none!important}.layout{display:block}main{padding:0}.panel{border:0;padding:0}.doc{border:0;max-width:none}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>Sarpras — sekolah selalu siap diperiksa</h1>
-    <p class="lead">Aplikasi web untuk sarana prasarana sekolah: data aset di satu tempat, kondisi selalu terbaru, dan dokumen pemeriksaan siap tanda tangan dalam 15 menit. Bukan sekadar tempat menyimpan data — setiap data punya tanggal, petugas yang memeriksa, dan dokumen bukti yang bisa dicetak.</p>
-    <div class="badges">
-      <span class="badge">Halaman demo publik — tanpa login</span>
-      <span class="badge">Fase 1 selesai, status pilot</span>
-      <span class="badge">25 pengujian otomatis lulus</span>
-    </div>
-  </div>
-</header>
-
-<section>
-  <div class="wrap">
-    <h2>Cuplikan dashboard — data demo asli</h2>
-    <p class="note">Angka di bawah ini diambil dari sekolah demo yang berjalan di aplikasi (SMA Contoh Nusantara, 40 aset contoh). Bukan angka karangan untuk halaman ini.</p>
-    <div class="cards">
-      <div class="card"><div class="num">40</div><div class="lbl">Aset tercatat</div></div>
-      <div class="card"><div class="num">Rp 585 jt</div><div class="lbl">Nilai perolehan total</div></div>
-      <div class="card"><div class="num">6</div><div class="lbl">Aset rusak (ringan/berat)</div></div>
-      <div class="card"><div class="num">2</div><div class="lbl">Peminjaman tercatat</div></div>
-    </div>
-    <div class="score">
-      <div><div class="big">30<span style="font-size:1.2rem;color:#5a6a7f">/100</span></div><div class="lbl" style="color:#5a6a7f">Skor Kesiapan Diperiksa<br>sekolah demo saat ini</div></div>
-      <div>
-        <div>Data lengkap (maks 30)</div><div class="bar"><div style="width:0%"></div></div>
-        <div>Kondisi terbaru (maks 30)</div><div class="bar"><div style="width:73%"></div></div>
-        <div>Peminjaman bersih (maks 10)</div><div class="bar"><div style="width:80%"></div></div>
-      </div>
-      <p class="note" style="max-width:300px">Skor sekolah demo memang masih rendah: foto dan bukti kepemilikan aset contoh belum dilengkapi. Justru itu gunanya skor ini — petugas tahu persis apa yang kurang sebelum pengawas datang, dan setiap baris skor bisa diklik untuk melihat daftar aset yang bermasalah.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Contoh data aset</h2>
-    <div class="tablewrap">
-    <table>
-      <tr><th>Kode Aset</th><th>Nama</th><th>Ruang</th><th>Jumlah</th><th>Kondisi</th></tr>
-      <tr><td>ELK.2024.0001</td><td>Laptop Lenovo ThinkPad E14</td><td>Lab Komputer</td><td>12</td><td class="kondisi-baik">Baik</td></tr>
-      <tr><td>ELK.2023.0002</td><td>Proyektor Epson EB-X49</td><td>Ruang Kelas 1</td><td>3</td><td class="kondisi-rusak">Rusak ringan</td></tr>
-      <tr><td>ELK.2022.0003</td><td>Komputer PC Rakitan</td><td>Lab Komputer</td><td>20</td><td class="kondisi-baik">Baik</td></tr>
-      <tr><td>ELK.2024.0004</td><td>Printer Canon G3020</td><td>Ruang Guru</td><td>2</td><td class="kondisi-baik">Baik</td></tr>
-      <tr><td>ELK.2021.0005</td><td>AC Split 1 PK</td><td>Ruang Kelas 1</td><td>4</td><td class="kondisi-baik">Baik</td></tr>
-      <tr><td>ELK.2019.0006</td><td>Kipas Angin Dinding</td><td>Ruang Kelas 2</td><td>6</td><td class="kondisi-rusak">Rusak berat</td></tr>
-      <tr><td>ELK.2023.0007</td><td>TV LED 43 inci</td><td>Aula</td><td>1</td><td class="kondisi-baik">Baik</td></tr>
-      <tr><td>ELK.2024.0009</td><td>Kamera CCTV</td><td>Lab Komputer</td><td>4</td><td class="kondisi-baik">Baik</td></tr>
-    </table>
-    </div>
-    <p class="note" style="margin-top:8px">Kode aset dibuat otomatis per kategori dan tahun (ELK.2024.0001), unik per sekolah, dan setiap aset punya kode QR untuk label fisik.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Fitur Fase 1</h2>
-    <div class="grid">
-      <div class="feat"><h3>Berita Acara Pemeriksaan siap tanda tangan</h3><p>Dokumen resmi dengan kop sekolah, tanggal dalam huruf, nomor otomatis, dan dua kolom tanda tangan. Ini pembeda utamanya — disusun dari data yang sudah ada, bukan diketik ulang saat pengawas datang.</p><p class="status ok">BERJALAN</p></div>
-      <div class="feat"><h3>Cetak 6 dokumen sekaligus</h3><p>Berita acara, kartu inventaris ruangan, buku inventaris, rekap kondisi, laporan sumber dana, dan kartu aset — keluar sebagai satu berkas PDF.</p><p class="status ok">BERJALAN — contoh PDF ada di bawah</p></div>
-      <div class="feat"><h3>Cek 3 Menit</h3><p>Pemeriksaan kondisi aset satu per satu dengan tiga tombol besar: Baik, Rusak, Hilang. Sekali ketuk langsung tersimpan dan pindah ke aset berikutnya — dirancang untuk petugas yang berkeliling ruangan dengan HP.</p><p class="status ok">BERJALAN</p></div>
-      <div class="feat"><h3>Skor Kesiapan Diperiksa</h3><p>Satu angka 0–100 dari lima komponen: kelengkapan data, kondisi terbaru, bukti kepemilikan, kebersihan peminjaman, dan kesiapan dokumen.</p><p class="status ok">BERJALAN</p></div>
-      <div class="feat"><h3>Impor Excel 3 langkah</h3><p>Unggah, cocokkan kolom (terdeteksi otomatis), simpan. Satu kesalahan fatal membatalkan seluruh impor — tidak ada data setengah masuk.</p><p class="status ok">BERJALAN</p></div>
-      <div class="feat"><h3>Portal guru tanpa akun</h3><p>Guru memindai QR pada aset, lalu bisa melapor rusak atau mengajukan pinjam dalam hitungan detik, tanpa membuat akun. Status laporan bisa dilacak dengan kode.</p><p class="status ok">BERJALAN</p></div>
-      <div class="feat"><h3>Peminjaman 5 status</h3><p>Diajukan, disetujui, dipinjam, dikembalikan, ditolak — dengan aturan perpindahan yang ketat. Barang yang kembali dalam keadaan rusak otomatis menjadi tiket perawatan.</p><p class="status ok">BERJALAN</p></div>
-      <div class="feat"><h3>Tanya Cepat</h3><p>Pertanyaan bahasa sehari-hari seperti "berapa proyektor bagus" dijawab langsung dari data, tanpa membuka filter berlapis.</p><p class="status sebagian">BERJALAN — pola inti, masih dikembangkan</p></div>
-      <div class="feat"><h3>Peran &amp; jejak audit</h3><p>Enam peran (administrator, petugas, waka sarpras, kepala sekolah, guru, pengamat) dan catatan siapa mengubah apa, kapan, dari nilai lama ke nilai baru.</p><p class="status sebagian">BERJALAN — penguatan izin per peran sedang dikerjakan</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Cara kerjanya</h2>
-    <h3>Hari pertama (sekitar 60 menit)</h3>
-    <ol class="flow">
-      <li>Isi data sekolah dan kepala sekolah</li>
-      <li>Impor file Excel aset yang sudah ada</li>
-      <li>Buat akun petugas dan waka</li>
-      <li>Cetak kartu aset ber-QR dan tempel</li>
-      <li>Cetak satu dokumen percobaan, lihat skor kesiapan</li>
-    </ol>
-    <h3 style="margin-top:16px">Saat pengawas datang (sekitar 15 menit)</h3>
-    <ol class="flow">
-      <li>Buka menu Cetak Dokumen, pilih tahun dan ruang</li>
-      <li>Enam dokumen keluar sebagai satu PDF</li>
-      <li>Tanda tangan, selesai</li>
-    </ol>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="cta">
-      <h2 style="color:#fff">Lihat contoh dokumennya</h2>
-      <p>PDF ini dihasilkan langsung oleh aplikasi dari data sekolah demo di atas — berita acara pemeriksaan beserta dokumen pendampingnya.</p>
-      <a class="btn" href="contoh-dokumen-pemeriksaan.pdf">Unduh contoh PDF</a>
-      <p style="margin-top:14px">Program pilot: 3 sekolah pertama gratis 3 bulan, ditukar wawancara dan file Excel aset asli. Harga setelah pilot: Rp 750.000 per tahun per sekolah. Minat? Sampaikan lewat pemilik halaman ini.</p>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    Halaman ini adalah cuplikan statis untuk demo publik — aplikasi aslinya berjalan terpisah dengan login per peran. Status produk: Fase 1 selesai dan teruji, sedang dalam tahap pilot; sebagian fitur lanjutan (pengadaan, mutasi, notifikasi WhatsApp, penagihan) belum dibangun. Angka dan data pada halaman ini berasal dari sekolah demo, diperbarui terakhir 3 Desember 2026.
-  </div>
-</footer>
+<div class="banner"><span><b>VERSI DUMMY</b> — tanpa login, data contoh, perubahan tersimpan hanya di browser ini.</span><button id="btnReset" type="button">Atur Ulang Data Demo</button></div>
+<div class="layout">
+<aside>
+  <div class="logo"><h1>Sarpras</h1><p>SMA Contoh Nusantara<br>Sistem Bukti Sarana Prasarana</p></div>
+  <nav id="nav">
+    <a href="#/dashboard" data-r="dashboard">Dashboard</a>
+    <a href="#/aset" data-r="aset">Aset</a>
+    <a href="#/cek" data-r="cek">Cek 3 Menit</a>
+    <a href="#/pinjam" data-r="pinjam">Peminjaman</a>
+    <a href="#/rawat" data-r="rawat">Perawatan</a>
+    <a href="#/cetak" data-r="cetak">Cetak Dokumen</a>
+    <a href="#/tanya" data-r="tanya">Tanya Cepat</a>
+    <a href="#/impor" data-r="impor">Impor</a>
+  </nav>
+</aside>
+<main id="app"></main>
+</div>
+<footer>Versi dummy untuk mencoba fitur yang akan dijual (Fase 1). Aplikasi asli berjalan terpisah dengan akun per peran. Contoh hasil asli: <a href="contoh-dokumen-pemeriksaan.pdf">unduh PDF dari aplikasi asli</a>.</footer>
+<script>
+"use strict";
+/* ===== SEED: data asli dari aplikasi sungguhan (40 aset + 2 peminjaman) ===== */
+const SEED_BARANG = [{"kode":"ELK.2024.0001","nama":"Laptop Lenovo ThinkPad E14","kategori":"Elektronik","kodekat":"ELK","ruang":"Lab Komputer","jumlah":12,"rusak":0,"kondisi":"baik","tahun":2024,"harga":12500000,"sumber":"bos","cek":"2026-08-04"},{"kode":"ELK.2023.0002","nama":"Proyektor Epson EB-X49","kategori":"Elektronik","kodekat":"ELK","ruang":"Ruang Kelas 1","jumlah":3,"rusak":1,"kondisi":"rusak_ringan","tahun":2023,"harga":8500000,"sumber":"bos","cek":"2026-11-22"},{"kode":"ELK.2022.0003","nama":"Komputer PC Rakitan","kategori":"Elektronik","kodekat":"ELK","ruang":"Lab Komputer","jumlah":20,"rusak":2,"kondisi":"baik","tahun":2022,"harga":7500000,"sumber":"apbd","cek":"2026-11-22"},{"kode":"ELK.2024.0004","nama":"Printer Canon G3020","kategori":"Elektronik","kodekat":"ELK","ruang":"Ruang Guru","jumlah":2,"rusak":0,"kondisi":"baik","tahun":2024,"harga":3200000,"sumber":"komite","cek":"2026-11-22"},{"kode":"ELK.2021.0005","nama":"AC Split 1 PK","kategori":"Elektronik","kodekat":"ELK","ruang":"Ruang Kelas 1","jumlah":4,"rusak":0,"kondisi":"baik","tahun":2021,"harga":5400000,"sumber":"bos","cek":"2026-08-04"},{"kode":"ELK.2019.0006","nama":"Kipas Angin Dinding","kategori":"Elektronik","kodekat":"ELK","ruang":"Ruang Kelas 2","jumlah":6,"rusak":1,"kondisi":"rusak_berat","tahun":2019,"harga":450000,"sumber":"bos","cek":"2026-11-22"},{"kode":"ELK.2023.0007","nama":"TV LED 43 inci","kategori":"Elektronik","kodekat":"ELK","ruang":"Aula","jumlah":1,"rusak":0,"kondisi":"baik","tahun":2023,"harga":4800000,"sumber":"hibah","cek":"2026-11-22"},{"kode":"ELK.2022.0008","nama":"Speaker Aktif","kategori":"Elektronik","kodekat":"ELK","ruang":"Aula","jumlah":2,"rusak":0,"kondisi":"baik","tahun":2022,"harga":2100000,"sumber":"komite","cek":"2026-11-22"},{"kode":"ELK.2024.0009","nama":"Kamera CCTV","kategori":"Elektronik","kodekat":"ELK","ruang":"Lab Komputer","jumlah":4,"rusak":0,"kondisi":"baik","tahun":2024,"harga":950000,"sumber":"bos","cek":"2026-08-04"},{"kode":"ELK.2023.0010","nama":"Router Mikrotik","kategori":"Elektronik","kodekat":"ELK","ruang":"Lab Komputer","jumlah":1,"rusak":0,"kondisi":"baik","tahun":2023,"harga":1600000,"sumber":"bos","cek":"2026-11-22"},{"kode":"MEB.2020.0001","nama":"Kursi Siswa","kategori":"Mebelair","kodekat":"MEB","ruang":"Ruang Kelas 1","jumlah":40,"rusak":3,"kondisi":"rusak_ringan","tahun":2020,"harga":350000,"sumber":"bos","cek":"2026-11-22"},{"kode":"MEB.2020.0002","nama":"Meja Siswa","kategori":"Mebelair","kodekat":"MEB","ruang":"Ruang Kelas 1","jumlah":40,"rusak":0,"kondisi":"baik","tahun":2020,"harga":550000,"sumber":"bos","cek":"2026-11-22"},{"kode":"MEB.2021.0003","nama":"Kursi Guru","kategori":"Mebelair","kodekat":"MEB","ruang":"Ruang Guru","jumlah":8,"rusak":0,"kondisi":"baik","tahun":2021,"harga":650000,"sumber":"komite","cek":"2026-08-04"},{"kode":"MEB.2021.0004","nama":"Meja Guru","kategori":"Mebelair","kodekat":"MEB","ruang":"Ruang Guru","jumlah":8,"rusak":0,"kondisi":"baik","tahun":2021,"harga":1100000,"sumber":"komite","cek":"2026-11-22"},{"kode":"MEB.2019.0005","nama":"Lemari Arsip","kategori":"Mebelair","kodekat":"MEB","ruang":"Ruang Guru","jumlah":3,"rusak":0,"kondisi":"baik","tahun":2019,"harga":2400000,"sumber":"apbd","cek":"2026-11-22"},{"kode":"MEB.2022.0006","nama":"Papan Tulis Whiteboard","kategori":"Mebelair","kodekat":"MEB","ruang":"Ruang Kelas 2","jumlah":2,"rusak":0,"kondisi":"baik","tahun":2022,"harga":900000,"sumber":"bos","cek":"2026-11-22"},{"kode":"MEB.2018.0007","nama":"Rak Buku Perpustakaan","kategori":"Mebelair","kodekat":"MEB","ruang":"Perpustakaan","jumlah":6,"rusak":0,"kondisi":"baik","tahun":2018,"harga":1800000,"sumber":"apbd","cek":"2026-08-04"},{"kode":"MEB.2018.0008","nama":"Meja Baca","kategori":"Mebelair","kodekat":"MEB","ruang":"Perpustakaan","jumlah":10,"rusak":1,"kondisi":"rusak_ringan","tahun":2018,"harga":750000,"sumber":"apbd","cek":"2026-11-22"},{"kode":"MEB.2023.0009","nama":"Sofa Tamu","kategori":"Mebelair","kodekat":"MEB","ruang":"Ruang Guru","jumlah":1,"rusak":0,"kondisi":"baik","tahun":2023,"harga":3900000,"sumber":"hibah","cek":"2026-11-22"},{"kode":"MEB.2017.0010","nama":"Podium Aula","kategori":"Mebelair","kodekat":"MEB","ruang":"Aula","jumlah":1,"rusak":0,"kondisi":"baik","tahun":2017,"harga":1500000,"sumber":"komite","cek":"2026-11-22"},{"kode":"ATK.2025.0001","nama":"Kertas A4 (rim)","kategori":"Alat Tulis Kantor","kodekat":"ATK","ruang":"Ruang Guru","jumlah":50,"rusak":0,"kondisi":"baik","tahun":2025,"harga":52000,"sumber":"bos","cek":"2026-08-04"},{"kode":"ATK.2025.0002","nama":"Tinta Printer (botol)","kategori":"Alat Tulis Kantor","kodekat":"ATK","ruang":"Ruang Guru","jumlah":12,"rusak":0,"kondisi":"baik","tahun":2025,"harga":85000,"sumber":"bos","cek":"2026-11-22"},{"kode":"ATK.2025.0003","nama":"Spidol Whiteboard","kategori":"Alat Tulis Kantor","kodekat":"ATK","ruang":"Ruang Kelas 1","jumlah":24,"rusak":0,"kondisi":"baik","tahun":2025,"harga":12000,"sumber":"bos","cek":"2026-11-22"},{"kode":"ATK.2024.0004","nama":"Penghapus Papan","kategori":"Alat Tulis Kantor","kodekat":"ATK","ruang":"Ruang Kelas 2","jumlah":10,"rusak":0,"kondisi":"baik","tahun":2024,"harga":8000,"sumber":"komite","cek":"2026-11-22"},{"kode":"ATK.2024.0005","nama":"Map Arsip","kategori":"Alat Tulis Kantor","kodekat":"ATK","ruang":"Ruang Guru","jumlah":100,"rusak":0,"kondisi":"baik","tahun":2024,"harga":3000,"sumber":"bos","cek":"2026-08-04"},{"kode":"LAB.2021.0001","nama":"Mikroskop Binokuler","kategori":"Peralatan Lab","kodekat":"LAB","ruang":"Lab Komputer","jumlah":8,"rusak":1,"kondisi":"rusak_ringan","tahun":2021,"harga":2800000,"sumber":"apbd","cek":"2026-11-22"},{"kode":"LAB.2022.0002","nama":"Tabung Reaksi (set)","kategori":"Peralatan Lab","kodekat":"LAB","ruang":"Lab Komputer","jumlah":15,"rusak":0,"kondisi":"baik","tahun":2022,"harga":250000,"sumber":"bos","cek":"2026-11-22"},{"kode":"LAB.2020.0003","nama":"Model Anatomi Torso","kategori":"Peralatan Lab","kodekat":"LAB","ruang":"Lab Komputer","jumlah":1,"rusak":0,"kondisi":"baik","tahun":2020,"harga":4500000,"sumber":"hibah","cek":"2026-11-22"},{"kode":"LAB.2023.0004","nama":"Neraca Digital","kategori":"Peralatan Lab","kodekat":"LAB","ruang":"Lab Komputer","jumlah":3,"rusak":0,"kondisi":"baik","tahun":2023,"harga":1100000,"sumber":"bos","cek":"2026-08-04"},{"kode":"LAB.2019.0005","nama":"Gelas Ukur Set","kategori":"Peralatan Lab","kodekat":"LAB","ruang":"Lab Komputer","jumlah":10,"rusak":2,"kondisi":"rusak_berat","tahun":2019,"harga":180000,"sumber":"bos","cek":"2026-11-22"},{"kode":"OLA.2024.0001","nama":"Bola Sepak","kategori":"Olahraga","kodekat":"OLA","ruang":"Aula","jumlah":6,"rusak":0,"kondisi":"baik","tahun":2024,"harga":220000,"sumber":"komite","cek":"2026-11-22"},{"kode":"OLA.2024.0002","nama":"Bola Basket","kategori":"Olahraga","kodekat":"OLA","ruang":"Aula","jumlah":4,"rusak":0,"kondisi":"baik","tahun":2024,"harga":310000,"sumber":"komite","cek":"2026-11-22"},{"kode":"OLA.2023.0003","nama":"Net Voli","kategori":"Olahraga","kodekat":"OLA","ruang":"Aula","jumlah":1,"rusak":0,"kondisi":"baik","tahun":2023,"harga":450000,"sumber":"bos","cek":"2026-08-04"},{"kode":"OLA.2022.0004","nama":"Matras Senam","kategori":"Olahraga","kodekat":"OLA","ruang":"Aula","jumlah":5,"rusak":0,"kondisi":"baik","tahun":2022,"harga":600000,"sumber":"bos","cek":"2026-11-22"},{"kode":"OLA.2021.0005","nama":"Meja Pingpong","kategori":"Olahraga","kodekat":"OLA","ruang":"Aula","jumlah":2,"rusak":0,"kondisi":"baik","tahun":2021,"harga":2750000,"sumber":"hibah","cek":"2026-11-22"},{"kode":"ELK.2025.0011","nama":"Laptop Asus Vivobook","kategori":"Elektronik","kodekat":"ELK","ruang":"Lab Komputer","jumlah":5,"rusak":0,"kondisi":"baik","tahun":2025,"harga":9800000,"sumber":"bos","cek":"2026-11-22"},{"kode":"MEB.2021.0011","nama":"Kursi Siswa","kategori":"Mebelair","kodekat":"MEB","ruang":"Ruang Kelas 2","jumlah":38,"rusak":0,"kondisi":"baik","tahun":2021,"harga":350000,"sumber":"bos","cek":"2026-08-04"},{"kode":"ELK.2024.0012","nama":"Proyektor BenQ","kategori":"Elektronik","kodekat":"ELK","ruang":"Ruang Kelas 2","jumlah":2,"rusak":0,"kondisi":"baik","tahun":2024,"harga":7900000,"sumber":"bos","cek":"2026-11-22"},{"kode":"ATK.2025.0006","nama":"Buku Tulis (pak)","kategori":"Alat Tulis Kantor","kodekat":"ATK","ruang":"Perpustakaan","jumlah":30,"rusak":0,"kondisi":"baik","tahun":2025,"harga":45000,"sumber":"komite","cek":"2026-11-22"},{"kode":"LAB.2023.0006","nama":"Pipet Tetes (pak)","kategori":"Peralatan Lab","kodekat":"LAB","ruang":"Lab Komputer","jumlah":20,"rusak":0,"kondisi":"baik","tahun":2023,"harga":60000,"sumber":"bos","cek":"2026-11-22"}];
+const SEED_PINJAM = [{"kode":"ELK.2024.0001","peminjam":"Guru","jumlah":1,"pinjam":"2026-11-29","kembali":"2026-12-01","status":"dipinjam"},{"kode":"ELK.2024.0001","peminjam":"Ibu Sari (Guru Bahasa)","jumlah":1,"pinjam":"2026-12-02","kembali":"2026-12-04","status":"diajukan"}];
+const KODEKAT = {"Elektronik":"ELK","Mebelair":"MEB","Alat Tulis Kantor":"ATK","Peralatan Lab":"LAB","Olahraga":"OLA"};
+const KONDISI_LBL = {baik:"Baik",rusak_ringan:"Rusak ringan",rusak_berat:"Rusak berat",hilang:"Hilang"};
+const STATUS_LBL = {diajukan:"Diajukan",disetujui:"Disetujui",dipinjam:"Dipinjam",dikembalikan:"Dikembalikan",ditolak:"Ditolak",rencana:"Rencana",proses:"Proses",selesai:"Selesai"};
+</script>
+<script>
+/* ===== STATE + LOGIKA INTI (rumus sama dengan aplikasi asli, PRD §19) ===== */
+const KUNCI = "sarprasDummyV1";
+function seedState(){return{barang:JSON.parse(JSON.stringify(SEED_BARANG)),pinjam:SEED_PINJAM.map(function(p,i){return Object.assign({id:i+1,aktual:null,alasan:""},p);}),rawat:[{id:1,kode:"ELK.2019.0006",deskripsi:"Kipas angin dinding tidak berputar (tiket contoh)",status:"rencana"}],pernahCetak:false,baNomor:0,cekUrutan:null,cekIdx:0,nextPinjam:3,nextRawat:2};}
+function muat(){try{const r=localStorage.getItem(KUNCI);if(r){const s=JSON.parse(r);if(s&&Array.isArray(s.barang))return s;}}catch(e){}return seedState();}
+let S = muat();
+function simpan(){try{localStorage.setItem(KUNCI,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function hariIni(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function selisihHari(dari,ke){return Math.round((new Date(ke+"T00:00:00")-new Date(dari+"T00:00:00"))/86400000);}
+function rp(n){return "Rp "+Math.round(Number(n)||0).toLocaleString("id-ID");}
+function cariBarang(kode){return S.barang.find(function(b){return b.kode===kode;});}
+function namaBarang(kode){const b=cariBarang(kode);return b?b.nama:kode;}
+/* Stok tersedia = jumlah - rusak - sum(peminjaman disetujui/dipinjam) — PRD §19/StokService */
+function stokTersedia(kode,st){st=st||S;const b=st.barang.find(function(x){return x.kode===kode;});if(!b)return 0;const dipinjam=st.pinjam.filter(function(p){return p.kode===kode&&(p.status==="disetujui"||p.status==="dipinjam");}).reduce(function(a,p){return a+Number(p.jumlah);},0);return b.jumlah-b.rusak-dipinjam;}
+function pinjamTelat(st){st=st||S;const t=hariIni();return st.pinjam.filter(function(p){return (p.status==="disetujui"||p.status==="dipinjam")&&p.kembali<t;});}
+function belumDicek(st){st=st||S;const t=hariIni();return st.barang.filter(function(b){return !b.cek||selisihHari(b.cek,t)>90;});}
+/* Skor Kesiapan — PRD §19.5: bobot 30/30/20/10/10, total dibulatkan ke bawah */
+function skor(st){st=st||S;const total=st.barang.length||1;const lengkap=st.barang.filter(function(b){return b.tahun&&Number(b.harga)>0&&b.foto;}).length;const t=hariIni();const terbaru=st.barang.filter(function(b){return b.cek&&selisihHari(b.cek,t)<=90;}).length;const bukti=st.barang.filter(function(b){return b.foto||b.noseri;}).length;const telat=pinjamTelat(st).length;const k={data_lengkap:lengkap/total*30,kondisi_terbaru:terbaru/total*30,bukti:bukti/total*20,peminjaman_bersih:Math.max(0,10-telat*2),dokumen_siap:st.pernahCetak?10:0};return{total:Math.floor(k.data_lengkap+k.kondisi_terbaru+k.bukti+k.peminjaman_bersih+k.dokumen_siap),k:k,det:{lengkap:lengkap,terbaru:terbaru,bukti:bukti,telat:telat,total:st.barang.length}};}
+function kodeBaru(st,kodekat,tahun){let maks=0;st.barang.forEach(function(b){const p=b.kode.split(".");if(p[0]===kodekat&&Number(p[1])===Number(tahun)){maks=Math.max(maks,Number(p[2])||0);}});return kodekat+"."+tahun+"."+String(maks+1).padStart(4,"0");}
+function kodekatDari(kategori){if(KODEKAT[kategori])return KODEKAT[kategori];const h=kategori.replace(/[^A-Za-z]/g,"").toUpperCase();return (h.slice(0,3)||"AST").padEnd(3,"X");}
+/* Transisi peminjaman — PRD §19.1 */
+function ajukanPinjam(st,data){const tersedia=stokTersedia(data.kode,st);if(Number(data.jumlah)>tersedia){throw new Error("Stok tidak cukup: diminta "+data.jumlah+", tersedia "+tersedia+" dari total "+(cariBarangDi(st,data.kode)||{}).jumlah+".");}const p={id:st.nextPinjam++,kode:data.kode,peminjam:data.peminjam,jumlah:Number(data.jumlah),pinjam:hariIni(),kembali:data.kembali,status:"diajukan",aktual:null,alasan:""};st.pinjam.push(p);return p;}
+function cariBarangDi(st,kode){return st.barang.find(function(b){return b.kode===kode;});}
+function setujuiPinjam(st,id){const p=st.pinjam.find(function(x){return x.id===id;});if(!p||p.status!=="diajukan")throw new Error("Transisi tidak sah dari status "+(p?p.status:"?"));p.status="disetujui";return p;}
+function tolakPinjam(st,id,alasan){if(!alasan||!alasan.trim())throw new Error("Alasan penolakan wajib diisi.");const p=st.pinjam.find(function(x){return x.id===id;});if(!p||p.status!=="diajukan")throw new Error("Transisi tidak sah.");p.status="ditolak";p.alasan=alasan.trim();return p;}
+function serahPinjam(st,id){const p=st.pinjam.find(function(x){return x.id===id;});if(!p||p.status!=="disetujui")throw new Error("Transisi tidak sah.");p.status="dipinjam";return p;}
+function kembaliPinjam(st,id,kondisi){const p=st.pinjam.find(function(x){return x.id===id;});if(!p||p.status!=="dipinjam")throw new Error("Peminjaman ini sudah dikembalikan atau belum dipinjam — tidak bisa kembali 2 kali.");p.status="dikembalikan";p.aktual=hariIni();p.kondisiKembali=kondisi;let tiket=null;if(kondisi!=="baik"){const b=cariBarangDi(st,p.kode);if(b){b.rusak=Math.min(b.jumlah,b.rusak+Number(p.jumlah));b.kondisi=kondisi;}tiket={id:st.nextRawat++,kode:p.kode,deskripsi:"Dari pengembalian oleh "+p.peminjam+" — kondisi saat kembali: "+(KONDISI_LBL[kondisi]||kondisi),status:"rencana"};st.rawat.push(tiket);}return{p:p,tiket:tiket};}
+/* Terbilang untuk tanggal dokumen */
+const KATA=["","Satu","Dua","Tiga","Empat","Lima","Enam","Tujuh","Delapan","Sembilan","Sepuluh","Sebelas"];
+function terbilang(n){if(n<12)return KATA[n];if(n<20)return terbilang(n-10)+" Belas";if(n<100)return terbilang(Math.floor(n/10))+" Puluh"+(n%10?" "+terbilang(n%10):"");if(n<200)return "Seratus"+(n%100?" "+terbilang(n%100):"");if(n<1000)return terbilang(Math.floor(n/100))+" Ratus"+(n%100?" "+terbilang(n%100):"");if(n<2000)return "Seribu"+(n%1000?" "+terbilang(n%1000):"");if(n<1000000)return terbilang(Math.floor(n/1000))+" Ribu"+(n%1000?" "+terbilang(n%1000):"");return String(n);}
+const BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const ROMAWI=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+function tanggalHuruf(ds){const d=new Date(ds+"T00:00:00");return terbilang(d.getDate())+" bulan "+BULAN[d.getMonth()]+" tahun "+terbilang(d.getFullYear());}
+function tanggalID(ds){if(!ds)return "-";const d=new Date(ds+"T00:00:00");return d.getDate()+" "+BULAN[d.getMonth()]+" "+d.getFullYear();}
+function badgeKondisi(k){const c={baik:"b-baik",rusak_ringan:"b-ringan",rusak_berat:"b-berat",hilang:"b-hilang"}[k]||"b-status";return '<span class="badge '+c+'">'+esc(KONDISI_LBL[k]||k)+"</span>";}
+/* ===== RENDER ===== */
+const app=document.getElementById("app");
+let pesan={};
+function tampilPesan(r){const p=pesan[r];delete pesan[r];return p?'<div class="pesan '+p.jenis+'">'+esc(p.teks)+"</div>":"";}
+function daftarKategori(){return Array.from(new Set(S.barang.map(function(b){return b.kategori;}).concat(Object.keys(KODEKAT))));}
+function daftarRuang(){return Array.from(new Set(S.barang.map(function(b){return b.ruang;}))).sort();}
+function renderDashboard(){const sk=skor();const totalNilai=S.barang.reduce(function(a,b){return a+Number(b.harga)*b.jumlah;},0);const blm=belumDicek();const rusak=S.barang.filter(function(b){return b.kondisi==="rusak_ringan"||b.kondisi==="rusak_berat";});const telat=pinjamTelat();const menunggu=S.pinjam.filter(function(p){return p.status==="diajukan";});let tugas="";if(blm.length)tugas+='<li>'+blm.length+' aset belum dicek lebih dari 90 hari — <a href="#/cek">mulai Cek 3 Menit</a></li>';if(telat.length)tugas+="<li>"+telat.length+" peminjaman jatuh tempo belum kembali</li>";if(menunggu.length)tugas+="<li>"+menunggu.length+" pengajuan peminjaman menunggu persetujuan</li>";if(rusak.length)tugas+="<li>"+rusak.length+" jenis aset dalam kondisi rusak</li>";if(!sk.det||!S.pernahCetak)tugas+='<li>Dokumen pemeriksaan tahun ini belum pernah dicetak — <a href="#/cetak">cetak sekarang</a></li>';if(!tugas)tugas="<li>Tidak ada tugas mendesak. Semua beres.</li>";
+function bar(lbl,val,maks){return "<div>"+lbl+" ("+Math.floor(val)+"/"+maks+")</div><div class='bar'><div style='width:"+Math.min(100,val/maks*100)+"%'></div></div>";}
+app.innerHTML="<h2>Dashboard</h2><p class='sub'>SMA Contoh Nusantara — ringkasan kesiapan pemeriksaan, dihitung langsung dari data dummy.</p>"+tampilPesan("dashboard")+
+'<div class="panel"><h3>KESIAPAN DIPERIKSA</h3><div class="score"><div><div class="big">'+sk.total+'</div><div style="color:var(--redup)">dari 100</div></div><div>'+bar("Data lengkap",sk.k.data_lengkap,30)+bar("Kondisi terbaru",sk.k.kondisi_terbaru,30)+bar("Bukti kepemilikan",sk.k.bukti,20)+bar("Peminjaman bersih",sk.k.peminjaman_bersih,10)+bar("Dokumen siap",sk.k.dokumen_siap,10)+'</div><p style="max-width:300px;color:var(--redup);font-size:.9rem">Komponen data lengkap &amp; bukti rendah karena aset contoh belum punya foto/bukti — persis seperti di aplikasi asli. Lengkapi lewat Cek dan cetak dokumen untuk menaikkan skor.</p></div></div>'+
+'<div class="cards"><div class="card"><div class="num">'+S.barang.length+'</div><div class="lbl">Jenis aset</div></div><div class="card"><div class="num">'+rp(totalNilai)+'</div><div class="lbl">Nilai perolehan total</div></div><div class="card"><div class="num">'+blm.length+'</div><div class="lbl">Belum dicek 90 hari</div></div><div class="card"><div class="num">'+rusak.length+'</div><div class="lbl">Jenis aset rusak</div></div></div>'+
+'<div class="panel"><h3>Tugas Hari Ini</h3><ul class="tugas">'+tugas+"</ul></div>";}
+let fAset={q:"",kat:"",ruang:"",kon:""};
+function renderAset(){const baris=S.barang.filter(function(b){const q=fAset.q.toLowerCase();return(!q||b.nama.toLowerCase().includes(q)||b.kode.toLowerCase().includes(q))&&(!fAset.kat||b.kategori===fAset.kat)&&(!fAset.ruang||b.ruang===fAset.ruang)&&(!fAset.kon||b.kondisi===fAset.kon);});
+let rows=baris.map(function(b){const st=stokTersedia(b.kode);return "<tr><td>"+esc(b.kode)+"</td><td>"+esc(b.nama)+"</td><td>"+esc(b.ruang)+"</td><td>"+b.jumlah+"</td><td>"+b.rusak+"</td><td><b>"+st+"</b></td><td>"+badgeKondisi(b.kondisi)+"</td><td>"+esc(b.cek?b.cek:"-")+"</td><td><button class='kecil abu' onclick='aksi.bukaUbah(\""+b.kode+"\")'>Ubah</button></td></tr>"+(ubahKode===b.kode?formUbah(b):"");}).join("");
+app.innerHTML="<h2>Aset</h2><p class='sub'>Stok tersedia = jumlah − rusak − sedang dipinjam/disetejui. Klik Ubah untuk mengganti kondisi atau jumlah rusak.</p>"+tampilPesan("aset")+
+'<div class="filters"><div><label>Cari kode/nama</label><input id="fQ" value="'+esc(fAset.q)+'" oninput="aksi.filterAset()"></div><div><label>Kategori</label><select id="fKat" onchange="aksi.filterAset()"><option value="">Semua</option>'+daftarKategori().map(function(k){return '<option '+(fAset.kat===k?"selected":"")+">"+esc(k)+"</option>";}).join("")+'</select></div><div><label>Ruang</label><select id="fRuang" onchange="aksi.filterAset()"><option value="">Semua</option>'+daftarRuang().map(function(r){return '<option '+(fAset.ruang===r?"selected":"")+">"+esc(r)+"</option>";}).join("")+'</select></div><div><label>Kondisi</label><select id="fKon" onchange="aksi.filterAset()"><option value="">Semua</option>'+Object.keys(KONDISI_LBL).map(function(k){return '<option value="'+k+'" '+(fAset.kon===k?"selected":"")+">"+KONDISI_LBL[k]+"</option>";}).join("")+"</select></div></div>"+
+'<div class="tablewrap"><table><tr><th>Kode</th><th>Nama</th><th>Ruang</th><th>Jumlah</th><th>Rusak</th><th>Tersedia</th><th>Kondisi</th><th>Cek Terakhir</th><th></th></tr>'+(rows||'<tr><td colspan="9">Tidak ada aset yang cocok.</td></tr>')+"</table></div>"+
+'<div class="panel" style="margin-top:16px"><h3>Tambah Aset</h3><form onsubmit="return aksi.tambahAset(event)"><div class="grid"><div class="field"><label>Nama aset</label><input name="nama" required placeholder="Contoh: Laptop Lenovo ThinkPad E14"></div><div class="field"><label>Kategori</label><select name="kategori">'+daftarKategori().map(function(k){return "<option>"+esc(k)+"</option>";}).join("")+'</select></div><div class="field"><label>Ruang</label><select name="ruang">'+daftarRuang().map(function(r){return "<option>"+esc(r)+"</option>";}).join("")+'</select></div><div class="field"><label>Jumlah</label><input name="jumlah" type="number" min="1" value="1" required></div><div class="field"><label>Kondisi</label><select name="kondisi">'+Object.keys(KONDISI_LBL).map(function(k){return '<option value="'+k+'">'+KONDISI_LBL[k]+"</option>";}).join("")+'</select></div><div class="field"><label>Tahun perolehan</label><input name="tahun" type="number" min="1950" max="2100" value="'+new Date().getFullYear()+'" required></div><div class="field"><label>Harga satuan (Rp)</label><input name="harga" type="number" min="0" value="0" required></div><div class="field"><label>Sumber dana</label><select name="sumber"><option value="bos">BOS</option><option value="komite">Komite</option><option value="hibah">Hibah</option><option value="apbd">APBD</option><option value="lainnya">Lainnya</option></select></div></div><button type="submit">Simpan Aset (kode dibuat otomatis)</button></form></div>';}
+let ubahKode=null;
+function formUbah(b){return '<tr><td colspan="9"><form onsubmit="return aksi.simpanUbah(event,\''+b.kode+'\')"><div class="grid"><div class="field"><label>Kondisi</label><select name="kondisi">'+Object.keys(KONDISI_LBL).map(function(k){return '<option value="'+k+'" '+(b.kondisi===k?"selected":"")+">"+KONDISI_LBL[k]+"</option>";}).join("")+'</select></div><div class="field"><label>Jumlah rusak</label><input name="rusak" type="number" min="0" max="'+b.jumlah+'" value="'+b.rusak+'"></div><div class="field"><label>&nbsp;</label><button type="submit">Simpan Perubahan</button></div></div></form></td></tr>';}
+function mulaiCek(){if(!S.cekUrutan){S.cekUrutan=S.barang.slice().sort(function(a,b){return (a.cek||"")<(b.cek||"")?-1:1;}).map(function(b){return b.kode;});S.cekIdx=0;simpan();}}
+function renderCek(){mulaiCek();const total=S.cekUrutan.length;if(S.cekIdx>=total){app.innerHTML="<h2>Cek 3 Menit — Selesai</h2>"+tampilPesan("cek")+'<div class="panel"><p>Semua '+total+' aset sudah dicek pada sesi ini. Tanggal cek dan kondisi terbaru sudah tersimpan, dan Skor Kesiapan di dashboard sudah berubah.</p><p style="margin-top:10px"><a class="btn" href="#/dashboard">Lihat Dashboard</a> <button class="abu" onclick="aksi.cekUlang()">Ulangi Sesi Cek</button></p></div>';return;}
+const kode=S.cekUrutan[S.cekIdx];const b=cariBarang(kode);const warna={"Elektronik":"#1e4a82","Mebelair":"#6b4e16","Alat Tulis Kantor":"#47603a","Peralatan Lab":"#5b3a6e","Olahraga":"#7a3b2e"}[b.kategori]||"#33506e";
+app.innerHTML="<h2>Cek 3 Menit</h2><p class='sub'>Satu aset per layar, yang paling lama tidak dicek tampil duluan. Ketuk satu tombol — langsung tersimpan dan pindah.</p>"+tampilPesan("cek")+
+'<div class="panel" style="max-width:560px;margin:0 auto"><div style="display:flex;justify-content:space-between"><b>'+(S.cekIdx+1)+" dari "+total+'</b><span style="color:var(--redup)">Cek 3 Menit</span></div><div class="progress"><div style="width:'+Math.round(S.cekIdx/total*100)+'%"></div></div><div class="cekfoto" style="background:'+warna+'">'+esc(b.kategori)+'</div><h3 style="font-size:1.3rem">'+esc(b.nama)+'</h3><p style="color:var(--redup)">'+esc(b.kode)+" · "+esc(b.ruang)+" · "+b.tahun+'<br>Kondisi sekarang: '+(KONDISI_LBL[b.kondisi]||b.kondisi)+" · Terakhir dicek: "+(b.cek?tanggalID(b.cek):"belum pernah")+'</p><div class="tombol3" style="margin-top:14px"><button class="hijau" onclick="aksi.cekTap(\'baik\')">BAIK</button><button style="background:#b3541e" onclick="aksi.cekTap(\'rusak_ringan\')">RUSAK</button><button class="bahaya" onclick="aksi.cekTap(\'hilang\')">HILANG</button></div></div>';}
+</script>
+<script>
+/* ===== HALAMAN: PEMINJAMAN, PERAWATAN, CETAK, TANYA, IMPOR ===== */
+function renderPinjam(){const t=hariIni();let rows=S.pinjam.slice().sort(function(a,b){return b.id-a.id;}).map(function(p){let aksi="";if(p.status==="diajukan")aksi='<button class="kecil hijau" onclick="aksi.setujui('+p.id+')">Setujui</button> <button class="kecil bahaya" onclick="aksi.tolak('+p.id+')">Tolak</button>';else if(p.status==="disetujui")aksi='<button class="kecil" onclick="aksi.serah('+p.id+')">Tandai Dipinjam</button>';else if(p.status==="dipinjam")aksi='<span style="display:inline-flex;gap:6px;align-items:center"><select id="kb-'+p.id+'"><option value="baik">Baik</option><option value="rusak_ringan">Rusak ringan</option><option value="rusak_berat">Rusak berat</option><option value="hilang">Hilang</option></select><button class="kecil" onclick="aksi.kembali('+p.id+')">Kembalikan</button></span>';
+const telat=(p.status==="disetujui"||p.status==="dipinjam")&&p.kembali<t;return "<tr><td>"+esc(namaBarang(p.kode))+"<br><small>"+esc(p.kode)+"</small></td><td>"+esc(p.peminjam)+"</td><td>"+p.jumlah+"</td><td>"+tanggalID(p.pinjam)+"</td><td>"+tanggalID(p.kembali)+(telat?' <span class="badge b-berat">Telat</span>':"")+"</td><td><span class='badge b-status'>"+(STATUS_LBL[p.status]||p.status)+"</span>"+(p.alasan?"<br><small>Alasan: "+esc(p.alasan)+"</small>":"")+"</td><td>"+aksi+"</td></tr>";}).join("");
+app.innerHTML="<h2>Peminjaman</h2><p class='sub'>Alur: diajukan, disetujui, dipinjam, dikembalikan. Kembali dalam kondisi bukan baik otomatis membuat tiket perawatan.</p>"+tampilPesan("pinjam")+
+'<div class="panel"><h3>Ajukan Peminjaman</h3><form onsubmit="return aksi.ajukan(event)"><div class="grid"><div class="field"><label>Aset</label><select name="kode">'+S.barang.map(function(b){return '<option value="'+b.kode+'">'+esc(b.nama)+" — tersedia "+stokTersedia(b.kode)+"</option>";}).join("")+'</select></div><div class="field"><label>Nama peminjam</label><input name="peminjam" required placeholder="Contoh: Pak Guru / Ibu Sari"></div><div class="field"><label>Jumlah</label><input name="jumlah" type="number" min="1" value="1" required></div><div class="field"><label>Tanggal rencana kembali</label><input name="kembali" type="date" value="'+hariIni(new Date(Date.now()+86400000*3))+'" required></div></div><button type="submit">Ajukan</button></form></div>'+
+'<div class="tablewrap"><table><tr><th>Aset</th><th>Peminjam</th><th>Jml</th><th>Pinjam</th><th>Rencana Kembali</th><th>Status</th><th>Aksi</th></tr>'+(rows||'<tr><td colspan="7">Belum ada peminjaman.</td></tr>')+"</table></div>";}
+function renderRawat(){let rows=S.rawat.slice().sort(function(a,b){return b.id-a.id;}).map(function(r){let aksi="";if(r.status==="rencana")aksi='<button class="kecil" onclick="aksi.rawatStatus('+r.id+',\'proses\')">Mulai Proses</button>';else if(r.status==="proses")aksi='<button class="kecil hijau" onclick="aksi.rawatStatus('+r.id+',\'selesai\')">Tandai Selesai</button>';return "<tr><td>"+esc(namaBarang(r.kode))+"<br><small>"+esc(r.kode)+"</small></td><td>"+esc(r.deskripsi)+"</td><td><span class='badge b-status'>"+(STATUS_LBL[r.status]||r.status)+"</span></td><td>"+aksi+"</td></tr>";}).join("");
+app.innerHTML="<h2>Perawatan</h2><p class='sub'>Tiket muncul otomatis dari pengembalian rusak, atau dibuat manual. Status hanya maju: rencana, proses, selesai.</p>"+tampilPesan("rawat")+
+'<div class="panel"><h3>Buat Tiket Manual</h3><form onsubmit="return aksi.rawatBaru(event)"><div class="grid"><div class="field"><label>Aset</label><select name="kode">'+S.barang.map(function(b){return '<option value="'+b.kode+'">'+esc(b.nama)+"</option>";}).join("")+'</select></div><div class="field"><label>Deskripsi kerusakan / pekerjaan</label><input name="deskripsi" required placeholder="Contoh: ganti lampu proyektor"></div></div><button type="submit">Buat Tiket</button></form></div>'+
+'<div class="tablewrap"><table><tr><th>Aset</th><th>Deskripsi</th><th>Status</th><th>Aksi</th></tr>'+(rows||'<tr><td colspan="4">Belum ada tiket perawatan.</td></tr>')+"</table></div>";}
+let cetakPilihan={tahun:new Date().getFullYear(),ruang:""};
+function kopHTML(){return '<div class="kop"><h3>YAYASAN PENDIDIKAN CONTOH</h3><h3>SMA CONTOH NUSANTARA</h3><p>Jl. Pendidikan No. 12, Bandung, Jawa Barat · NPSN 20223344 · Terakreditasi A</p></div>';}
+function dokumenHTML(){const th=Number(cetakPilihan.tahun);const daftar=S.barang.filter(function(b){return !cetakPilihan.ruang||b.ruang===cetakPilihan.ruang;});const no="BA/"+String(S.baNomor+1).padStart(3,"0")+"/SARPRAS/"+ROMAWI[new Date().getMonth()]+"/"+new Date().getFullYear();const tgl=hariIni();
+let baris=daftar.map(function(b,i){return "<tr><td>"+(i+1)+"</td><td>"+esc(b.kode)+"</td><td>"+esc(b.nama)+"</td><td>"+esc(b.ruang)+"</td><td>"+(KONDISI_LBL[b.kondisi]||b.kondisi)+"</td></tr>";}).join("");
+const rek={baik:0,rusak_ringan:0,rusak_berat:0,hilang:0};daftar.forEach(function(b){rek[b.kondisi]=(rek[b.kondisi]||0)+b.jumlah;});
+let ba='<div class="doc">'+kopHTML()+'<h4>BERITA ACARA PEMERIKSAAN<br>SARANA DAN PRASARANA</h4><p style="text-align:center">Nomor: '+no+'</p><p style="margin-top:12px">Pada hari ini, tanggal '+tanggalHuruf(tgl)+', bertempat di SMA Contoh Nusantara, telah dilakukan pemeriksaan sarana dan prasarana sekolah. Hasil pemeriksaan sebagai berikut:</p><table><tr><th>No</th><th>Kode Aset</th><th>Nama Barang</th><th>Ruang</th><th>Kondisi</th></tr>'+baris+'</table><p style="margin-top:10px">Rekapitulasi unit: baik '+rek.baik+" · rusak ringan "+rek.rusak_ringan+" · rusak berat "+rek.rusak_berat+" · hilang "+rek.hilang+'.</p><p>Demikian berita acara ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.</p><p style="margin-top:14px">Bandung, '+tanggalID(tgl)+'</p><div class="ttd"><div>Pemeriksa,<br><br><br><br>....................<br>NIP. ..............</div><div>Kepala Sekolah,<br><br><br><br>Drs. Contoh, M.Pd.<br>NIP. ..............</div></div></div>';
+let kir="";daftarRuang().forEach(function(r){if(cetakPilihan.ruang&&cetakPilihan.ruang!==r)return;const isi=S.barang.filter(function(b){return b.ruang===r;});if(!isi.length)return;const nilai=isi.reduce(function(a,b){return a+Number(b.harga)*b.jumlah;},0);kir+='<div class="doc"><h4>KARTU INVENTARIS RUANGAN (KIR)</h4><p>Ruang: '+esc(r)+" · Per "+tanggalID(tgl)+'</p><table><tr><th>No</th><th>Kode</th><th>Nama</th><th>Jumlah</th><th>Kondisi</th></tr>'+isi.map(function(b,i){return "<tr><td>"+(i+1)+"</td><td>"+esc(b.kode)+"</td><td>"+esc(b.nama)+"</td><td>"+b.jumlah+"</td><td>"+(KONDISI_LBL[b.kondisi]||b.kondisi)+"</td></tr>";}).join("")+'</table><p style="margin-top:8px">Nilai total ruang: '+rp(nilai)+'</p><div class="ttd"><div></div><div>Penanggung Jawab Ruang,<br><br><br>....................</div></div></div>';});
+const perKat={};S.barang.forEach(function(b){perKat[b.kategori]=perKat[b.kategori]||{j:0,baik:0,rr:0,rb:0,h:0,nilai:0};const o=perKat[b.kategori];o.j+=b.jumlah;o.nilai+=Number(b.harga)*b.jumlah;if(b.kondisi==="baik")o.baik+=b.jumlah;else if(b.kondisi==="rusak_ringan")o.rr+=b.jumlah;else if(b.kondisi==="rusak_berat")o.rb+=b.jumlah;else if(b.kondisi==="hilang")o.h+=b.jumlah;});
+let rekap='<div class="doc"><h4>REKAP KONDISI ASET</h4><p style="text-align:center">Per '+tanggalID(tgl)+" · Tahun pilihan: "+th+'</p><table><tr><th>Kategori</th><th>Jumlah</th><th>Baik</th><th>Rusak Ringan</th><th>Rusak Berat</th><th>Hilang</th><th>Nilai</th></tr>'+Object.keys(perKat).map(function(k){const o=perKat[k];return "<tr><td>"+esc(k)+"</td><td>"+o.j+"</td><td>"+o.baik+"</td><td>"+o.rr+"</td><td>"+o.rb+"</td><td>"+o.h+"</td><td>"+rp(o.nilai)+"</td></tr>";}).join("")+"</table></div>";
+return ba+kir+rekap;}
+function renderCetak(){app.innerHTML="<h2>Cetak Dokumen</h2><p class='sub'>Pilih tahun dan ruang, lihat pratinjau Berita Acara + KIR + Rekap Kondisi, lalu cetak / simpan sebagai PDF dari browser. Mencetak menandai komponen Dokumen siap pada skor.</p>"+tampilPesan("cetak")+
+'<div class="panel no-print"><form onsubmit="return aksi.pratinjau(event)"><div class="grid"><div class="field"><label>Tahun</label><input name="tahun" type="number" value="'+cetakPilihan.tahun+'" required></div><div class="field"><label>Ruang</label><select name="ruang"><option value="">Semua ruang</option>'+daftarRuang().map(function(r){return '<option '+(cetakPilihan.ruang===r?"selected":"")+">"+esc(r)+"</option>";}).join("")+'</select></div><div class="field"><label>&nbsp;</label><button type="submit">Tampilkan Pratinjau</button></div><div class="field"><label>&nbsp;</label><button type="button" class="hijau" onclick="aksi.cetak()">Cetak / Simpan PDF</button></div></div></form><p class="sub">Contoh hasil aplikasi asli (bukan dummy): <a href="contoh-dokumen-pemeriksaan.pdf">unduh PDF asli</a>.</p></div><div id="dokumen">'+dokumenHTML()+"</div>";}
+function jawabTanya(q){q=q.toLowerCase().trim();
+if(q.includes("nilai total")||q==="nilai"){const v=S.barang.reduce(function(a,b){return a+Number(b.harga)*b.jumlah;},0);return"Nilai perolehan total seluruh aset: <b>"+rp(v)+"</b> dari "+S.barang.length+" jenis aset.";}
+if(q.includes("belum dicek")){const l=belumDicek();return"Ada <b>"+l.length+"</b> jenis aset belum dicek lebih dari 90 hari:<br>"+l.map(function(b){return "· "+esc(b.nama)+" ("+esc(b.kode)+", terakhir "+(b.cek?tanggalID(b.cek):"belum pernah")+")";}).join("<br>");}
+if(q.includes("telat")){const l=pinjamTelat();if(!l.length)return"Tidak ada peminjaman yang telat saat ini.";return"Ada <b>"+l.length+"</b> peminjaman telat:<br>"+l.map(function(p){return "· "+esc(namaBarang(p.kode))+" oleh "+esc(p.peminjam)+", seharusnya kembali "+tanggalID(p.kembali);}).join("<br>");}
+let m=q.match(/di\s+(.+)$/);let ruangFilter="";if(m){ruangFilter=m[1].trim();q=q.replace(/di\s+.+$/,"").trim();}
+const kondisiKata=[["rusak berat","rusak_berat"],["rusak ringan","rusak_ringan"],["rusak","rusak_ringan"],["hilang","hilang"],["baik","baik"]];let kondisi="";for(const pair of kondisiKata){if(q.includes(pair[0])){kondisi=pair[1];q=q.replace(pair[0]," ");break;}}
+q=q.replace(/^berapa\s+/,"").trim();const kata=q.split(/\s+/).filter(function(w){return w.length>2;});
+let hasil=S.barang.filter(function(b){if(ruangFilter&&!b.ruang.toLowerCase().includes(ruangFilter))return false;if(kondisi&&b.kondisi!==kondisi)return false;if(!kata.length)return true;const teks=(b.nama+" "+b.kategori).toLowerCase();return kata.some(function(w){return teks.includes(w);});});
+if(!hasil.length)return"Tidak ditemukan aset yang cocok. Coba pola: berapa laptop baik, berapa kursi di ruang kelas 1, yang belum dicek, yang telat, nilai total.";
+const totalUnit=hasil.reduce(function(a,b){return a+b.jumlah;},0);return"Ada <b>"+totalUnit+" unit</b> ("+hasil.length+" jenis aset):<br>"+hasil.map(function(b){return "· "+esc(b.nama)+" — "+b.jumlah+" unit, "+esc(b.ruang)+", "+(KONDISI_LBL[b.kondisi]||b.kondisi);}).join("<br>");}
+function renderTanya(){app.innerHTML="<h2>Tanya Cepat</h2><p class='sub'>Tanya dengan bahasa sehari-hari — dijawab dari data dummy yang sedang aktif, jadi angkanya berubah mengikuti perubahan Anda.</p>"+tampilPesan("tanya")+
+'<div class="panel"><form onsubmit="return aksi.tanya(event)"><div class="field"><label>Pertanyaan</label><input name="q" placeholder="Contoh: berapa laptop baik" required></div><button type="submit">Tanya</button></form><div id="jawaban" style="margin-top:14px"></div><p class="sub" style="margin-top:12px">Pola yang dikenali: berapa &lt;kata&gt; &lt;kondisi&gt;, berapa &lt;kata&gt; di &lt;ruang&gt;, yang belum dicek, yang telat, nilai total.</p></div>';}
+let imporState=null;
+function parseImpor(teks){const baris=teks.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);const valid=[];const fatal=[];baris.forEach(function(line,i){const c=line.split(",").map(function(s){return s.trim();});if(i===0&&c[0].toLowerCase()==="nama")return;const nama=c[0]||"";const jumlah=Number(c[3]);if(!nama)fatal.push("Baris "+(i+1)+": nama kosong — kesalahan fatal.");else if(c[3]===""||isNaN(jumlah))fatal.push("Baris "+(i+1)+": jumlah bukan angka — kesalahan fatal.");else valid.push({nama:nama,kategori:c[1]||"Lainnya",ruang:c[2]||"Ruang Guru",jumlah:jumlah,kondisi:["baik","rusak_ringan","rusak_berat","hilang"].includes((c[4]||"baik").toLowerCase())?(c[4]||"baik").toLowerCase():"baik",tahun:Number(c[5])||new Date().getFullYear(),harga:Number(c[6])||0});});return{valid:valid,fatal:fatal};}
+function renderImpor(){let prev="";if(imporState){if(imporState.fatal.length){prev='<div class="pesan err"><b>Impor DIBATALKAN seluruhnya</b> (aturan aplikasi asli: satu kesalahan fatal = rollback total, tidak ada baris yang masuk).<br>'+imporState.fatal.map(esc).join("<br>")+"</div>";}else if(imporState.valid.length){prev='<div class="pesan ok">'+imporState.valid.length+' baris valid dan siap diimpor.</div><div class="tablewrap"><table><tr><th>Nama</th><th>Kategori</th><th>Ruang</th><th>Jumlah</th><th>Kondisi</th><th>Tahun</th><th>Harga</th></tr>'+imporState.valid.map(function(v){return "<tr><td>"+esc(v.nama)+"</td><td>"+esc(v.kategori)+"</td><td>"+esc(v.ruang)+"</td><td>"+v.jumlah+"</td><td>"+(KONDISI_LBL[v.kondisi]||v.kondisi)+"</td><td>"+v.tahun+"</td><td>"+rp(v.harga)+"</td></tr>";}).join("")+'</table></div><p style="margin-top:12px"><button onclick="aksi.imporSimpan()">Impor Semua Baris</button></p>';}}
+app.innerHTML="<h2>Impor dari Teks CSV</h2><p class='sub'>Format per baris: nama,kategori,ruang,jumlah,kondisi,tahun,harga. Baris dengan nama kosong atau jumlah bukan angka adalah kesalahan fatal: seluruh impor dibatalkan.</p>"+tampilPesan("impor")+prev+
+'<div class="panel"><form onsubmit="return aksi.imporCek(event)"><div class="field"><label>Tempel teks CSV</label><textarea name="csv" rows="8" placeholder="Meja Baca,Mebelair,Perpustakaan,4,baik,2024,750000"></textarea></div><button type="submit">Pratinjau Impor</button></form></div>';}
+/* ===== AKSI ===== */
+window.aksi={
+filterAset:function(){fAset={q:document.getElementById("fQ").value,kat:document.getElementById("fKat").value,ruang:document.getElementById("fRuang").value,kon:document.getElementById("fKon").value};renderAset();const el=document.getElementById("fQ");el.focus();el.setSelectionRange(el.value.length,el.value.length);},
+bukaUbah:function(kode){ubahKode=ubahKode===kode?null:kode;renderAset();},
+simpanUbah:function(ev,kode){ev.preventDefault();const f=ev.target;const b=cariBarang(kode);b.kondisi=f.kondisi.value;b.rusak=Math.max(0,Math.min(b.jumlah,Number(f.rusak.value)||0));ubahKode=null;simpan();pesan.aset={jenis:"ok",teks:"Perubahan pada "+b.nama+" tersimpan."};renderAset();return false;},
+tambahAset:function(ev){ev.preventDefault();const f=ev.target;const kat=f.kategori.value;const kk=kodekatDari(kat);const tahun=Number(f.tahun.value);const kode=kodeBaru(S,kk,tahun);S.barang.push({kode:kode,nama:f.nama.value.trim(),kategori:kat,kodekat:kk,ruang:f.ruang.value,jumlah:Number(f.jumlah.value),rusak:0,kondisi:f.kondisi.value,tahun:tahun,harga:Number(f.harga.value),sumber:f.sumber.value,cek:""});if(S.cekUrutan)S.cekUrutan.push(kode);simpan();pesan.aset={jenis:"ok",teks:"Aset baru tersimpan dengan kode "+kode+"."};renderAset();return false;},
+cekTap:function(kondisi){const kode=S.cekUrutan[S.cekIdx];const b=cariBarang(kode);if(b){b.kondisi=kondisi;b.cek=hariIni();if(kondisi==="rusak_ringan")b.rusak=Math.max(b.rusak,Math.min(1,b.jumlah));}S.cekIdx++;simpan();renderCek();},
+cekUlang:function(){S.cekUrutan=null;S.cekIdx=0;simpan();renderCek();},
+ajukan:function(ev){ev.preventDefault();const f=ev.target;try{const p=ajukanPinjam(S,{kode:f.kode.value,peminjam:f.peminjam.value.trim(),jumlah:Number(f.jumlah.value),kembali:f.kembali.value});simpan();pesan.pinjam={jenis:"ok",teks:"Pengajuan untuk "+namaBarang(p.kode)+" tersimpan dengan status Diajukan."};}catch(e){pesan.pinjam={jenis:"err",teks:e.message};}renderPinjam();return false;},
+setujui:function(id){try{setujuiPinjam(S,id);simpan();pesan.pinjam={jenis:"ok",teks:"Pengajuan disetujui."};}catch(e){pesan.pinjam={jenis:"err",teks:e.message};}renderPinjam();},
+tolak:function(id){const alasan=prompt("Alasan penolakan (wajib diisi):","");if(alasan===null)return;try{tolakPinjam(S,id,alasan);simpan();pesan.pinjam={jenis:"ok",teks:"Pengajuan ditolak dengan alasan tercatat."};}catch(e){pesan.pinjam={jenis:"err",teks:e.message};}renderPinjam();},
+serah:function(id){try{serahPinjam(S,id);simpan();pesan.pinjam={jenis:"ok",teks:"Barang ditandai sedang dipinjam."};}catch(e){pesan.pinjam={jenis:"err",teks:e.message};}renderPinjam();},
+kembali:function(id){const sel=document.getElementById("kb-"+id);try{const r=kembaliPinjam(S,id,sel?sel.value:"baik");simpan();pesan.pinjam={jenis:"ok",teks:"Pengembalian tercatat."+(r.tiket?" Kondisi bukan baik — tiket perawatan baru otomatis dibuat.":"")};}catch(e){pesan.pinjam={jenis:"err",teks:e.message};}renderPinjam();},
+rawatStatus:function(id,status){const r=S.rawat.find(function(x){return x.id===id;});if(r){if((r.status==="rencana"&&status==="proses")||(r.status==="proses"&&status==="selesai")){r.status=status;simpan();}}renderRawat();},
+rawatBaru:function(ev){ev.preventDefault();const f=ev.target;S.rawat.push({id:S.nextRawat++,kode:f.kode.value,deskripsi:f.deskripsi.value.trim(),status:"rencana"});simpan();pesan.rawat={jenis:"ok",teks:"Tiket perawatan dibuat."};renderRawat();return false;},
+pratinjau:function(ev){ev.preventDefault();const f=ev.target;cetakPilihan={tahun:Number(f.tahun.value),ruang:f.ruang.value};renderCetak();return false;},
+cetak:function(){S.pernahCetak=true;S.baNomor++;simpan();document.getElementById("dokumen").innerHTML=dokumenHTML();window.print();pesan.cetak={jenis:"ok",teks:"Dokumen dicetak — komponen Dokumen siap pada skor sekarang bernilai 10."};setTimeout(renderCetak,300);},
+tanya:function(ev){ev.preventDefault();const q=ev.target.q.value;const jawab=jawabTanya(q);renderTanya();document.querySelector('input[name="q"]').value=q;document.getElementById("jawaban").innerHTML='<div class="pesan info">'+jawab+"</div>";return false;},
+imporCek:function(ev){ev.preventDefault();imporState=parseImpor(ev.target.csv.value);renderImpor();return false;},
+imporSimpan:function(){if(!imporState||imporState.fatal.length)return;imporState.valid.forEach(function(v){const kk=kodekatDari(v.kategori);const kode=kodeBaru(S,kk,v.tahun);S.barang.push({kode:kode,nama:v.nama,kategori:v.kategori,kodekat:kk,ruang:v.ruang,jumlah:v.jumlah,rusak:0,kondisi:v.kondisi,tahun:v.tahun,harga:v.harga,sumber:"bos",cek:""});if(S.cekUrutan)S.cekUrutan.push(kode);});const n=imporState.valid.length;imporState=null;simpan();pesan.impor={jenis:"ok",teks:n+" baris berhasil diimpor dengan kode aset otomatis."};renderImpor();}
+};
+/* ===== ROUTER + INIT ===== */
+const RUTE={dashboard:renderDashboard,aset:renderAset,cek:renderCek,pinjam:renderPinjam,rawat:renderRawat,cetak:renderCetak,tanya:renderTanya,impor:renderImpor};
+function rute(){const h=(location.hash||"#/dashboard").replace("#/","");const fn=RUTE[h]||renderDashboard;document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("aktif",a.dataset.r===h);});fn();}
+window.addEventListener("hashchange",rute);
+document.getElementById("btnReset").addEventListener("click",function(){if(confirm("Atur ulang semua data dummy ke kondisi awal?")){S=seedState();simpan();imporState=null;ubahKode=null;rute();}});
+rute();
+window.__uji={skor:skor,stokTersedia:stokTersedia,kodeBaru:kodeBaru,ajukanPinjam:ajukanPinjam,setujuiPinjam:setujuiPinjam,tolakPinjam:tolakPinjam,serahPinjam:serahPinjam,kembaliPinjam:kembaliPinjam,seedState:seedState,parseImpor:parseImpor,jawabTanya:jawabTanya,terbilang:terbilang,tanggalHuruf:tanggalHuruf};
+</script>
 </body>
 </html>

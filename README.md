@@ -1,10 +1,12 @@
-# Sarpras — Demo Publik
+# Sarpras — Versi Dummy Interaktif (Demo Publik)
 
-Halaman demo statis (GitHub Pages) untuk **Sarpras**, sistem bukti sarana prasarana sekolah: data aset satu tempat, kondisi selalu terbaru, dokumen pemeriksaan siap tanda tangan dalam 15 menit.
+`index.html` adalah **versi dummy interaktif** Sarpras yang berjalan penuh di browser, **tanpa login**: dashboard dengan Skor Kesiapan yang dihitung live, daftar aset, Cek 3 Menit, peminjaman 5 status, perawatan, cetak dokumen (Berita Acara + KIR + Rekap), Tanya Cepat, dan impor CSV dengan rollback. Semua perubahan tersimpan di localStorage browser pengunjung; tombol "Atur Ulang Data Demo" mengembalikan data awal.
 
-- `index.html` — halaman cuplikan: dashboard data demo asli, contoh data aset, fitur Fase 1, cara kerja, program pilot
-- `contoh-dokumen-pemeriksaan.pdf` — contoh 6 dokumen yang dihasilkan aplikasi dari data sekolah demo
+File di repo ini:
+- `index.html` — aplikasi dummy mandiri (HTML+CSS+JS, tanpa dependensi luar)
+- `contoh-dokumen-pemeriksaan.pdf` — contoh dokumen asli yang dihasilkan aplikasi sungguhan
 
-Aplikasi aslinya (Laravel) berjalan terpisah dengan login per peran; halaman ini hanya cuplikan tanpa login agar bisa dilihat siapa pun.
+File lokal yang TIDAK diunggah ke GitHub Pages:
+- `barang40.json` dan `pinjam.json` — hanya sumber seed lokal; isinya sudah disematkan (inline) di dalam `index.html` sebagai data awal demo.
 
-Status: Fase 1 selesai, 25 pengujian otomatis lulus, tahap pilot.
+Aplikasi aslinya (Laravel, Fase 1) berjalan terpisah dengan akun per peran. Status: tahap pilot.
