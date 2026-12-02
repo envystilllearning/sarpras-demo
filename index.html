@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarpras — Sistem Bukti Sarana Prasarana Sekolah (Demo)</title>
+<meta name="description" content="Halaman demo publik Sarpras: aplikasi web yang membuat sekolah selalu siap diperiksa. Data aset satu tempat, dokumen pemeriksaan siap tanda tangan dalam 15 menit.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c2430; background: #f6f7f9; line-height: 1.55; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header { background: #14335c; color: #fff; padding: 48px 0 40px; }
+  header h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 10px; }
+  header p.lead { font-size: 1.08rem; color: #cdd9ea; max-width: 640px; }
+  .badges { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge { background: #1e4a82; color: #eaf1fa; border: 1px solid #35619c; padding: 4px 12px; border-radius: 999px; font-size: .85rem; }
+  section { padding: 36px 0 8px; }
+  h2 { font-size: 1.35rem; margin-bottom: 14px; }
+  h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  p.note { color: #5a6a7f; font-size: .92rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 16px; }
+  .card .num { font-size: 1.7rem; font-weight: 700; }
+  .card .lbl { color: #5a6a7f; font-size: .9rem; }
+  .score { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 20px; display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .score .big { font-size: 3rem; font-weight: 800; line-height: 1; }
+  .bar { background: #e8edf3; border-radius: 6px; height: 10px; width: 220px; max-width: 100%; margin: 4px 0 10px; }
+  .bar > div { background: #2e7d46; height: 10px; border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde3ea; border-radius: 10px; overflow: hidden; font-size: .93rem; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #edf0f4; }
+  th { background: #eef2f7; }
+  .kondisi-baik { color: #2e7d46; font-weight: 600; }
+  .kondisi-rusak { color: #b3541e; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .feat { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 16px; }
+  .feat p { color: #44536a; font-size: .94rem; }
+  .status { font-size: .8rem; font-weight: 700; }
+  .ok { color: #2e7d46; } .sebagian { color: #b3541e; }
+  ol.flow { margin-left: 20px; } ol.flow li { margin-bottom: 6px; }
+  .cta { background: #14335c; color: #fff; border-radius: 12px; padding: 24px; margin: 24px 0 40px; }
+  .cta a { color: #ffd97a; font-weight: 700; }
+  .btn { display: inline-block; background: #ffd97a; color: #14335c !important; padding: 10px 18px; border-radius: 8px; text-decoration: none; margin-top: 10px; }
+  footer { color: #5a6a7f; font-size: .88rem; padding: 24px 0 40px; border-top: 1px solid #dde3ea; margin-top: 32px; }
+  .tablewrap { overflow-x: auto; border-radius: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Sarpras — sekolah selalu siap diperiksa</h1>
+    <p class="lead">Aplikasi web untuk sarana prasarana sekolah: data aset di satu tempat, kondisi selalu terbaru, dan dokumen pemeriksaan siap tanda tangan dalam 15 menit. Bukan sekadar tempat menyimpan data — setiap data punya tanggal, petugas yang memeriksa, dan dokumen bukti yang bisa dicetak.</p>
+    <div class="badges">
+      <span class="badge">Halaman demo publik — tanpa login</span>
+      <span class="badge">Fase 1 selesai, status pilot</span>
+      <span class="badge">25 pengujian otomatis lulus</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Cuplikan dashboard — data demo asli</h2>
+    <p class="note">Angka di bawah ini diambil dari sekolah demo yang berjalan di aplikasi (SMA Contoh Nusantara, 40 aset contoh). Bukan angka karangan untuk halaman ini.</p>
+    <div class="cards">
+      <div class="card"><div class="num">40</div><div class="lbl">Aset tercatat</div></div>
+      <div class="card"><div class="num">Rp 585 jt</div><div class="lbl">Nilai perolehan total</div></div>
+      <div class="card"><div class="num">6</div><div class="lbl">Aset rusak (ringan/berat)</div></div>
+      <div class="card"><div class="num">2</div><div class="lbl">Peminjaman tercatat</div></div>
+    </div>
+    <div class="score">
+      <div><div class="big">30<span style="font-size:1.2rem;color:#5a6a7f">/100</span></div><div class="lbl" style="color:#5a6a7f">Skor Kesiapan Diperiksa<br>sekolah demo saat ini</div></div>
+      <div>
+        <div>Data lengkap (maks 30)</div><div class="bar"><div style="width:0%"></div></div>
+        <div>Kondisi terbaru (maks 30)</div><div class="bar"><div style="width:73%"></div></div>
+        <div>Peminjaman bersih (maks 10)</div><div class="bar"><div style="width:80%"></div></div>
+      </div>
+      <p class="note" style="max-width:300px">Skor sekolah demo memang masih rendah: foto dan bukti kepemilikan aset contoh belum dilengkapi. Justru itu gunanya skor ini — petugas tahu persis apa yang kurang sebelum pengawas datang, dan setiap baris skor bisa diklik untuk melihat daftar aset yang bermasalah.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Contoh data aset</h2>
+    <div class="tablewrap">
+    <table>
+      <tr><th>Kode Aset</th><th>Nama</th><th>Ruang</th><th>Jumlah</th><th>Kondisi</th></tr>
+      <tr><td>ELK.2024.0001</td><td>Laptop Lenovo ThinkPad E14</td><td>Lab Komputer</td><td>12</td><td class="kondisi-baik">Baik</td></tr>
+      <tr><td>ELK.2023.0002</td><td>Proyektor Epson EB-X49</td><td>Ruang Kelas 1</td><td>3</td><td class="kondisi-rusak">Rusak ringan</td></tr>
+      <tr><td>ELK.2022.0003</td><td>Komputer PC Rakitan</td><td>Lab Komputer</td><td>20</td><td class="kondisi-baik">Baik</td></tr>
+      <tr><td>ELK.2024.0004</td><td>Printer Canon G3020</td><td>Ruang Guru</td><td>2</td><td class="kondisi-baik">Baik</td></tr>
+      <tr><td>ELK.2021.0005</td><td>AC Split 1 PK</td><td>Ruang Kelas 1</td><td>4</td><td class="kondisi-baik">Baik</td></tr>
+      <tr><td>ELK.2019.0006</td><td>Kipas Angin Dinding</td><td>Ruang Kelas 2</td><td>6</td><td class="kondisi-rusak">Rusak berat</td></tr>
+      <tr><td>ELK.2023.0007</td><td>TV LED 43 inci</td><td>Aula</td><td>1</td><td class="kondisi-baik">Baik</td></tr>
+      <tr><td>ELK.2024.0009</td><td>Kamera CCTV</td><td>Lab Komputer</td><td>4</td><td class="kondisi-baik">Baik</td></tr>
+    </table>
+    </div>
+    <p class="note" style="margin-top:8px">Kode aset dibuat otomatis per kategori dan tahun (ELK.2024.0001), unik per sekolah, dan setiap aset punya kode QR untuk label fisik.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Fitur Fase 1</h2>
+    <div class="grid">
+      <div class="feat"><h3>Berita Acara Pemeriksaan siap tanda tangan</h3><p>Dokumen resmi dengan kop sekolah, tanggal dalam huruf, nomor otomatis, dan dua kolom tanda tangan. Ini pembeda utamanya — disusun dari data yang sudah ada, bukan diketik ulang saat pengawas datang.</p><p class="status ok">BERJALAN</p></div>
+      <div class="feat"><h3>Cetak 6 dokumen sekaligus</h3><p>Berita acara, kartu inventaris ruangan, buku inventaris, rekap kondisi, laporan sumber dana, dan kartu aset — keluar sebagai satu berkas PDF.</p><p class="status ok">BERJALAN — contoh PDF ada di bawah</p></div>
+      <div class="feat"><h3>Cek 3 Menit</h3><p>Pemeriksaan kondisi aset satu per satu dengan tiga tombol besar: Baik, Rusak, Hilang. Sekali ketuk langsung tersimpan dan pindah ke aset berikutnya — dirancang untuk petugas yang berkeliling ruangan dengan HP.</p><p class="status ok">BERJALAN</p></div>
+      <div class="feat"><h3>Skor Kesiapan Diperiksa</h3><p>Satu angka 0–100 dari lima komponen: kelengkapan data, kondisi terbaru, bukti kepemilikan, kebersihan peminjaman, dan kesiapan dokumen.</p><p class="status ok">BERJALAN</p></div>
+      <div class="feat"><h3>Impor Excel 3 langkah</h3><p>Unggah, cocokkan kolom (terdeteksi otomatis), simpan. Satu kesalahan fatal membatalkan seluruh impor — tidak ada data setengah masuk.</p><p class="status ok">BERJALAN</p></div>
+      <div class="feat"><h3>Portal guru tanpa akun</h3><p>Guru memindai QR pada aset, lalu bisa melapor rusak atau mengajukan pinjam dalam hitungan detik, tanpa membuat akun. Status laporan bisa dilacak dengan kode.</p><p class="status ok">BERJALAN</p></div>
+      <div class="feat"><h3>Peminjaman 5 status</h3><p>Diajukan, disetujui, dipinjam, dikembalikan, ditolak — dengan aturan perpindahan yang ketat. Barang yang kembali dalam keadaan rusak otomatis menjadi tiket perawatan.</p><p class="status ok">BERJALAN</p></div>
+      <div class="feat"><h3>Tanya Cepat</h3><p>Pertanyaan bahasa sehari-hari seperti "berapa proyektor bagus" dijawab langsung dari data, tanpa membuka filter berlapis.</p><p class="status sebagian">BERJALAN — pola inti, masih dikembangkan</p></div>
+      <div class="feat"><h3>Peran &amp; jejak audit</h3><p>Enam peran (administrator, petugas, waka sarpras, kepala sekolah, guru, pengamat) dan catatan siapa mengubah apa, kapan, dari nilai lama ke nilai baru.</p><p class="status sebagian">BERJALAN — penguatan izin per peran sedang dikerjakan</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Cara kerjanya</h2>
+    <h3>Hari pertama (sekitar 60 menit)</h3>
+    <ol class="flow">
+      <li>Isi data sekolah dan kepala sekolah</li>
+      <li>Impor file Excel aset yang sudah ada</li>
+      <li>Buat akun petugas dan waka</li>
+      <li>Cetak kartu aset ber-QR dan tempel</li>
+      <li>Cetak satu dokumen percobaan, lihat skor kesiapan</li>
+    </ol>
+    <h3 style="margin-top:16px">Saat pengawas datang (sekitar 15 menit)</h3>
+    <ol class="flow">
+      <li>Buka menu Cetak Dokumen, pilih tahun dan ruang</li>
+      <li>Enam dokumen keluar sebagai satu PDF</li>
+      <li>Tanda tangan, selesai</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2 style="color:#fff">Lihat contoh dokumennya</h2>
+      <p>PDF ini dihasilkan langsung oleh aplikasi dari data sekolah demo di atas — berita acara pemeriksaan beserta dokumen pendampingnya.</p>
+      <a class="btn" href="contoh-dokumen-pemeriksaan.pdf">Unduh contoh PDF</a>
+      <p style="margin-top:14px">Program pilot: 3 sekolah pertama gratis 3 bulan, ditukar wawancara dan file Excel aset asli. Harga setelah pilot: Rp 750.000 per tahun per sekolah. Minat? Sampaikan lewat pemilik halaman ini.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Halaman ini adalah cuplikan statis untuk demo publik — aplikasi aslinya berjalan terpisah dengan login per peran. Status produk: Fase 1 selesai dan teruji, sedang dalam tahap pilot; sebagian fitur lanjutan (pengadaan, mutasi, notifikasi WhatsApp, penagihan) belum dibangun. Angka dan data pada halaman ini berasal dari sekolah demo, diperbarui terakhir 3 Desember 2026.
+  </div>
+</footer>
+</body>
+</html>
