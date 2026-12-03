@@ -6,65 +6,91 @@
 <title>Sarpras — Versi Dummy (Tanpa Login)</title>
 <meta name="description" content="Versi dummy interaktif Sarpras: coba fitur sistem bukti sarana prasarana sekolah langsung di browser, tanpa login, dengan data contoh.">
 <style>
+/* ===== SISTEM DESAIN SARPRAS — satu sistem untuk dummy & aplikasi asli =====
+   Arketipe permukaan: Dashboard=Monitor, Kelola=Operate, Form/Pengaturan=Configure, Dokumen=formal polos.
+   Token 3 lapis (design-system): primitif -> semantik (nama semantik dipakai JS, jangan diganti) -> komponen.
+   Tipografi: system font DIPILIH, bukan default: aturan RINGAN produk (0 KB font eksternal,
+   muat instan di HP sekolah); hierarki dibangun dari skala ukuran + berat + tabular-nums. */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--biru:#14335c;--biru2:#1e4a82;--garis:#dde3ea;--teks:#1c2430;--redup:#5a6a7f;--hijau:#2e7d46;--kuning:#b3541e;--merah:#b02a2a}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:#f6f7f9;line-height:1.5}
-.banner{background:#8a6d1a;color:#fff;padding:10px 16px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+:root{
+  /* Lapis 1: primitif */
+  --biru-950:#0d2440;--biru-900:#14335c;--biru-700:#1d4477;--biru-600:#1d4e89;--biru-100:#e8eefb;
+  --kertas:#f6f7f9;--garis-200:#d8dfe8;
+  --teks-900:#1b2431;--teks-600:#44536a;--teks-500:#5a6a7f;
+  --hijau-700:#1d5c33;--hijau-600:#2e7d46;--hijau-100:#e3f2e7;
+  --oranye-700:#9a4515;--oranye-600:#b3541e;--oranye-100:#fdeedd;
+  --merah-700:#7c1d1d;--merah-600:#b02a2a;--merah-100:#fbe3e3;
+  --abu-200:#e4e4e4;--aksen:#f0b429;--fokus:#b97e0c;--waspada:#7c5e10;
+  --r-kecil:4px;--r-sedang:6px;--r-besar:8px;
+  /* Lapis 2: semantik */
+  --biru:var(--biru-900);--biru2:var(--biru-700);--garis:var(--garis-200);--teks:var(--teks-900);
+  --redup:var(--teks-500);--hijau:var(--hijau-600);--kuning:var(--oranye-600);--merah:var(--merah-600);
+}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--kertas);line-height:1.5}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+aside :focus-visible,.banner :focus-visible{outline-color:var(--aksen)}
+button,.btn{cursor:pointer}
+.banner{background:var(--waspada);color:#fff;padding:10px 16px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .banner b{letter-spacing:.02em}
-.banner button{background:#fff;color:#8a6d1a;border:0;border-radius:6px;padding:6px 12px;font-weight:700;cursor:pointer}
+.banner button{background:#fff;color:var(--waspada);border:0;border-radius:var(--r-sedang);padding:8px 14px;min-height:40px;font-weight:700;cursor:pointer}
 .layout{display:flex;min-height:100vh}
-aside{width:220px;background:var(--biru);color:#fff;flex-shrink:0;padding:20px 0}
+aside{width:224px;background:var(--biru);color:#fff;flex-shrink:0;padding:20px 0}
 aside .logo{padding:0 20px 16px;border-bottom:1px solid #2a4f7e;margin-bottom:12px}
-aside .logo h1{font-size:1.3rem}
+aside .logo h1{font-size:1.25rem;letter-spacing:.01em}
 aside .logo p{color:#b9cbe2;font-size:.82rem}
-aside a{display:block;color:#dbe6f4;text-decoration:none;padding:10px 20px;font-size:.97rem}
-aside a:hover{background:var(--biru2)}
-aside a.aktif{background:var(--biru2);color:#fff;font-weight:700;border-left:4px solid #ffd97a;padding-left:16px}
+aside a{display:flex;align-items:center;color:#dbe6f4;text-decoration:none;padding:10px 20px;font-size:.97rem;min-height:44px}
+aside a:hover{background:#1a3d68}
+aside a.aktif{background:var(--biru2);color:#fff;font-weight:700}
 main{flex:1;padding:24px;min-width:0}
-h2{font-size:1.4rem;margin-bottom:6px}
-h3{font-size:1.05rem;margin-bottom:8px}
+h2{font-size:1.45rem;font-weight:750;margin-bottom:4px}
+h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
 .sub{color:var(--redup);margin-bottom:16px;font-size:.94rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
-.card{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:16px}
-.card .num{font-size:1.6rem;font-weight:800}
-.card .lbl{color:var(--redup);font-size:.88rem}
-.panel{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:20px;margin-bottom:16px}
-.score{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
-.score .big{font-size:3.2rem;font-weight:800;line-height:1}
-.bar{background:#e8edf3;border-radius:6px;height:10px;width:230px;max-width:100%;margin:3px 0 9px}
-.bar>div{background:var(--hijau);height:10px;border-radius:6px}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:.92rem}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #edf0f4;vertical-align:top}
-th{background:#eef2f7}
-.tablewrap{overflow-x:auto;border:1px solid var(--garis);border-radius:10px;background:#fff}
-.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap}
-.b-baik{background:#e3f2e7;color:var(--hijau)} .b-ringan{background:#fdeedd;color:var(--kuning)} .b-berat{background:#fbe3e3;color:var(--merah)} .b-hilang{background:#e4e4e4;color:#444}
-.b-status{background:#e8eefb;color:var(--biru)}
-button,.btn{background:var(--biru);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:.94rem;cursor:pointer;text-decoration:none;display:inline-block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.card{background:#fff;border:1px solid var(--garis);border-radius:var(--r-besar);padding:16px}
+.card .num{font-size:1.7rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.card .lbl{color:var(--teks-600);font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-top:4px}
+.panel{background:#fff;border:1px solid var(--garis);border-radius:var(--r-besar);padding:20px;margin-bottom:16px}
+.panel.utama{border-top:3px solid var(--biru)}
+.score{display:flex;gap:32px;flex-wrap:wrap;align-items:center}
+.score .big{font-size:3.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.bar{background:#e8edf3;border-radius:3px;height:8px;width:230px;max-width:100%;margin:4px 0 10px}
+.bar>div{background:var(--biru2);height:8px;border-radius:3px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #edf0f4;vertical-align:top}
+th{background:#f2f5f9;color:var(--teks-600);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+table tr:hover td{background:#f8fafc}
+.tabel-aset td:nth-child(4),.tabel-aset td:nth-child(5),.tabel-aset td:nth-child(6),.tabel-aset th:nth-child(4),.tabel-aset th:nth-child(5),.tabel-aset th:nth-child(6){text-align:right}
+.tablewrap{overflow-x:auto;border:1px solid var(--garis);border-radius:var(--r-besar);background:#fff}
+.badge{display:inline-block;padding:2px 8px;border-radius:var(--r-kecil);font-size:.78rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.b-baik{background:var(--hijau-100);color:var(--hijau-700)} .b-ringan{background:var(--oranye-100);color:var(--oranye-700)} .b-berat{background:var(--merah-100);color:var(--merah-600)} .b-hilang{background:var(--abu-200);color:#444}
+.b-status{background:var(--biru-100);color:var(--biru)}
+button,.btn{background:var(--biru);color:#fff;border:0;border-radius:var(--r-sedang);padding:10px 18px;min-height:44px;font-size:.94rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
 button:hover,.btn:hover{background:var(--biru2)}
-button.kecil{padding:5px 10px;font-size:.85rem}
+button:active,.btn:active{background:var(--biru-950)}
+button.kecil{padding:6px 12px;min-height:44px;font-size:.85rem}
 button.bahaya{background:var(--merah)} button.hijau{background:var(--hijau)} button.abu{background:#64748b}
-input,select,textarea{width:100%;padding:9px 10px;border:1px solid #c4cedb;border-radius:8px;font-size:.95rem;font-family:inherit;background:#fff}
-label{font-size:.88rem;font-weight:600;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px 12px;min-height:44px;border:1px solid #8a9cb3;border-radius:var(--r-sedang);font-size:.95rem;font-family:inherit;background:#fff;color:var(--teks)}
+label{font-size:.86rem;font-weight:600;display:block;margin-bottom:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .field{margin-bottom:12px}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
-.pesan{border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.94rem}
-.pesan.ok{background:#e3f2e7;color:#1d5c33}.pesan.err{background:#fbe3e3;color:#7c1d1d}.pesan.info{background:#e8eefb;color:var(--biru)}
-.cekfoto{height:170px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:800;text-align:center;padding:12px;margin-bottom:16px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.pesan{border-radius:var(--r-sedang);padding:12px 16px;margin-bottom:16px;font-size:.94rem}
+.pesan.ok{background:var(--hijau-100);color:var(--hijau-700)}.pesan.err{background:var(--merah-100);color:var(--merah-700)}.pesan.info{background:var(--biru-100);color:var(--biru)}
+.cekfoto{height:170px;border-radius:var(--r-besar);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;font-weight:800;text-align:center;padding:12px;margin-bottom:16px}
 .tombol3{display:grid;gap:12px}
-.tombol3 button{min-height:80px;font-size:1.3rem;font-weight:800;border-radius:12px}
+.tombol3 button{min-height:88px;font-size:1.3rem;font-weight:800;border-radius:var(--r-besar)}
 .doc{background:#fff;border:1px solid #bbb;padding:28px;max-width:820px;margin:0 auto 20px;color:#000;font-family:"Times New Roman",serif}
 .doc h3,.doc h4{text-align:center;font-family:"Times New Roman",serif}
 .doc table{font-size:.88rem}.doc table th{background:#fff}
 .doc .ttd{display:flex;justify-content:space-between;margin-top:36px;text-align:center}
 .doc .ttd div{width:45%}
 .kop{text-align:center;border-bottom:3px double #000;padding-bottom:10px;margin-bottom:14px}
-.progress{background:#e8edf3;border-radius:6px;height:14px;margin:10px 0}
-.progress>div{background:var(--biru2);height:14px;border-radius:6px}
-.tugas li{margin-left:18px;margin-bottom:5px}
-footer{color:var(--redup);font-size:.85rem;padding:18px 24px;border-top:1px solid var(--garis)}
-@media(max-width:760px){.layout{flex-direction:column}aside{width:100%;padding:10px 0}aside nav{display:flex;overflow-x:auto}aside a{white-space:nowrap;padding:8px 12px}aside a.aktif{border-left:0;border-bottom:3px solid #ffd97a}main{padding:16px}}
+.progress{background:#e8edf3;border-radius:3px;height:10px;margin:10px 0}
+.progress>div{background:var(--biru2);height:10px;border-radius:3px}
+.tugas li{margin-left:18px;margin-bottom:6px}
+footer{color:var(--redup);font-size:.85rem;padding:16px 24px;border-top:1px solid var(--garis)}
+@media(max-width:760px){.layout{flex-direction:column}aside{width:100%;padding:12px 0}aside nav{display:flex;overflow-x:auto}aside a{white-space:nowrap;padding:10px 14px}main{padding:16px}.score{gap:20px}.score .big{font-size:2.8rem}}
+@media(max-width:560px){.cards{grid-template-columns:1fr 1fr}.card .num{font-size:1.35rem}}
 @media print{aside,.banner,footer,.no-print{display:none!important}.layout{display:block}main{padding:0}.panel{border:0;padding:0}.doc{border:0;max-width:none}}
 </style>
 </head>
@@ -161,7 +187,7 @@ function daftarRuang(){return Array.from(new Set(S.barang.map(function(b){return
 function renderDashboard(){const sk=skor();const totalNilai=S.barang.reduce(function(a,b){return a+Number(b.harga)*b.jumlah;},0);const blm=belumDicek();const rusak=S.barang.filter(function(b){return b.kondisi==="rusak_ringan"||b.kondisi==="rusak_berat";});const telat=pinjamTelat();const menunggu=S.pinjam.filter(function(p){return p.status==="diajukan";});let tugas="";if(blm.length)tugas+='<li>'+blm.length+' aset belum dicek lebih dari 90 hari — <a href="#/cek">mulai Cek 3 Menit</a></li>';if(telat.length)tugas+="<li>"+telat.length+" peminjaman jatuh tempo belum kembali</li>";if(menunggu.length)tugas+="<li>"+menunggu.length+" pengajuan peminjaman menunggu persetujuan</li>";if(rusak.length)tugas+="<li>"+rusak.length+" jenis aset dalam kondisi rusak</li>";if(!sk.det||!S.pernahCetak)tugas+='<li>Dokumen pemeriksaan tahun ini belum pernah dicetak — <a href="#/cetak">cetak sekarang</a></li>';if(!tugas)tugas="<li>Tidak ada tugas mendesak. Semua beres.</li>";
 function bar(lbl,val,maks){return "<div>"+lbl+" ("+Math.floor(val)+"/"+maks+")</div><div class='bar'><div style='width:"+Math.min(100,val/maks*100)+"%'></div></div>";}
 app.innerHTML="<h2>Dashboard</h2><p class='sub'>SMA Contoh Nusantara — ringkasan kesiapan pemeriksaan, dihitung langsung dari data dummy.</p>"+tampilPesan("dashboard")+
-'<div class="panel"><h3>KESIAPAN DIPERIKSA</h3><div class="score"><div><div class="big">'+sk.total+'</div><div style="color:var(--redup)">dari 100</div></div><div>'+bar("Data lengkap",sk.k.data_lengkap,30)+bar("Kondisi terbaru",sk.k.kondisi_terbaru,30)+bar("Bukti kepemilikan",sk.k.bukti,20)+bar("Peminjaman bersih",sk.k.peminjaman_bersih,10)+bar("Dokumen siap",sk.k.dokumen_siap,10)+'</div><p style="max-width:300px;color:var(--redup);font-size:.9rem">Komponen data lengkap &amp; bukti rendah karena aset contoh belum punya foto/bukti — persis seperti di aplikasi asli. Lengkapi lewat Cek dan cetak dokumen untuk menaikkan skor.</p></div></div>'+
+'<div class="panel utama"><h3>KESIAPAN DIPERIKSA</h3><div class="score"><div><div class="big">'+sk.total+'</div><div style="color:var(--redup)">dari 100</div></div><div>'+bar("Data lengkap",sk.k.data_lengkap,30)+bar("Kondisi terbaru",sk.k.kondisi_terbaru,30)+bar("Bukti kepemilikan",sk.k.bukti,20)+bar("Peminjaman bersih",sk.k.peminjaman_bersih,10)+bar("Dokumen siap",sk.k.dokumen_siap,10)+'</div><p style="max-width:300px;color:var(--redup);font-size:.9rem">Komponen data lengkap &amp; bukti rendah karena aset contoh belum punya foto/bukti — persis seperti di aplikasi asli. Lengkapi lewat Cek dan cetak dokumen untuk menaikkan skor.</p></div></div>'+
 '<div class="cards"><div class="card"><div class="num">'+S.barang.length+'</div><div class="lbl">Jenis aset</div></div><div class="card"><div class="num">'+rp(totalNilai)+'</div><div class="lbl">Nilai perolehan total</div></div><div class="card"><div class="num">'+blm.length+'</div><div class="lbl">Belum dicek 90 hari</div></div><div class="card"><div class="num">'+rusak.length+'</div><div class="lbl">Jenis aset rusak</div></div></div>'+
 '<div class="panel"><h3>Tugas Hari Ini</h3><ul class="tugas">'+tugas+"</ul></div>";}
 let fAset={q:"",kat:"",ruang:"",kon:""};
@@ -169,7 +195,7 @@ function renderAset(){const baris=S.barang.filter(function(b){const q=fAset.q.to
 let rows=baris.map(function(b){const st=stokTersedia(b.kode);return "<tr><td>"+esc(b.kode)+"</td><td>"+esc(b.nama)+"</td><td>"+esc(b.ruang)+"</td><td>"+b.jumlah+"</td><td>"+b.rusak+"</td><td><b>"+st+"</b></td><td>"+badgeKondisi(b.kondisi)+"</td><td>"+esc(b.cek?b.cek:"-")+"</td><td><button class='kecil abu' onclick='aksi.bukaUbah(\""+b.kode+"\")'>Ubah</button></td></tr>"+(ubahKode===b.kode?formUbah(b):"");}).join("");
 app.innerHTML="<h2>Aset</h2><p class='sub'>Stok tersedia = jumlah − rusak − sedang dipinjam/disetejui. Klik Ubah untuk mengganti kondisi atau jumlah rusak.</p>"+tampilPesan("aset")+
 '<div class="filters"><div><label>Cari kode/nama</label><input id="fQ" value="'+esc(fAset.q)+'" oninput="aksi.filterAset()"></div><div><label>Kategori</label><select id="fKat" onchange="aksi.filterAset()"><option value="">Semua</option>'+daftarKategori().map(function(k){return '<option '+(fAset.kat===k?"selected":"")+">"+esc(k)+"</option>";}).join("")+'</select></div><div><label>Ruang</label><select id="fRuang" onchange="aksi.filterAset()"><option value="">Semua</option>'+daftarRuang().map(function(r){return '<option '+(fAset.ruang===r?"selected":"")+">"+esc(r)+"</option>";}).join("")+'</select></div><div><label>Kondisi</label><select id="fKon" onchange="aksi.filterAset()"><option value="">Semua</option>'+Object.keys(KONDISI_LBL).map(function(k){return '<option value="'+k+'" '+(fAset.kon===k?"selected":"")+">"+KONDISI_LBL[k]+"</option>";}).join("")+"</select></div></div>"+
-'<div class="tablewrap"><table><tr><th>Kode</th><th>Nama</th><th>Ruang</th><th>Jumlah</th><th>Rusak</th><th>Tersedia</th><th>Kondisi</th><th>Cek Terakhir</th><th></th></tr>'+(rows||'<tr><td colspan="9">Tidak ada aset yang cocok.</td></tr>')+"</table></div>"+
+'<div class="tablewrap"><table class="tabel-aset"><tr><th>Kode</th><th>Nama</th><th>Ruang</th><th>Jumlah</th><th>Rusak</th><th>Tersedia</th><th>Kondisi</th><th>Cek Terakhir</th><th></th></tr>'+(rows||'<tr><td colspan="9">Tidak ada aset yang cocok.</td></tr>')+"</table></div>"+
 '<div class="panel" style="margin-top:16px"><h3>Tambah Aset</h3><form onsubmit="return aksi.tambahAset(event)"><div class="grid"><div class="field"><label>Nama aset</label><input name="nama" required placeholder="Contoh: Laptop Lenovo ThinkPad E14"></div><div class="field"><label>Kategori</label><select name="kategori">'+daftarKategori().map(function(k){return "<option>"+esc(k)+"</option>";}).join("")+'</select></div><div class="field"><label>Ruang</label><select name="ruang">'+daftarRuang().map(function(r){return "<option>"+esc(r)+"</option>";}).join("")+'</select></div><div class="field"><label>Jumlah</label><input name="jumlah" type="number" min="1" value="1" required></div><div class="field"><label>Kondisi</label><select name="kondisi">'+Object.keys(KONDISI_LBL).map(function(k){return '<option value="'+k+'">'+KONDISI_LBL[k]+"</option>";}).join("")+'</select></div><div class="field"><label>Tahun perolehan</label><input name="tahun" type="number" min="1950" max="2100" value="'+new Date().getFullYear()+'" required></div><div class="field"><label>Harga satuan (Rp)</label><input name="harga" type="number" min="0" value="0" required></div><div class="field"><label>Sumber dana</label><select name="sumber"><option value="bos">BOS</option><option value="komite">Komite</option><option value="hibah">Hibah</option><option value="apbd">APBD</option><option value="lainnya">Lainnya</option></select></div></div><button type="submit">Simpan Aset (kode dibuat otomatis)</button></form></div>';}
 let ubahKode=null;
 function formUbah(b){return '<tr><td colspan="9"><form onsubmit="return aksi.simpanUbah(event,\''+b.kode+'\')"><div class="grid"><div class="field"><label>Kondisi</label><select name="kondisi">'+Object.keys(KONDISI_LBL).map(function(k){return '<option value="'+k+'" '+(b.kondisi===k?"selected":"")+">"+KONDISI_LBL[k]+"</option>";}).join("")+'</select></div><div class="field"><label>Jumlah rusak</label><input name="rusak" type="number" min="0" max="'+b.jumlah+'" value="'+b.rusak+'"></div><div class="field"><label>&nbsp;</label><button type="submit">Simpan Perubahan</button></div></div></form></td></tr>';}
